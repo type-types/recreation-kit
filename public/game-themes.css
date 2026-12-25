@@ -1,0 +1,218 @@
+/* 퀴즈 */
+html.styled .q-stage {
+  --q-ink:var(--fg);
+  --q-yellow:var(--accent);
+  --q-round:var(--radius);
+  --q-step:none;
+  --q-edge:1px solid var(--rule);
+  font-family:var(--app-font);
+  font-weight:550;
+  letter-spacing:-.025em;
+}
+html.styled :is(.q-main,.q-stage.q-music,.q-settings,.q-missing) {
+  background:var(--surface);
+  border:var(--q-edge);
+  border-radius:var(--radius);
+}
+html.styled .q-music .q-main {border:0;background:transparent}
+html.styled .q-top h1 {font-weight:740;letter-spacing:-.045em}
+html.styled .q-progress i {background:var(--rule);height:.24em;border-radius:2px}
+html.styled .q-progress .q-done {background:var(--accent)}
+html.styled .q-counter {
+  background:none;
+  padding:0;
+  color:var(--sub);
+  font-variant-numeric:tabular-nums;
+  font-size:1em;
+  font-weight:600;
+}
+html.styled .q-prompt {font-weight:760;letter-spacing:-.045em;line-height:1.15}
+html.styled .q-revealed .q-prompt {color:var(--accent)}
+html.styled .q-meta {color:var(--sub);font-weight:550}
+html.styled .q-poster {border-color:var(--rule);border-radius:min(var(--radius),10px)}
+html.styled .q-stage a {color:var(--accent)}
+html.styled .q-settings .q-setup-head {background:var(--surface)}
+html.styled .q-settings {font-family:var(--app-font);letter-spacing:-.015em}
+html.styled .q-settings h2 {font:720 1.4em/1.15 var(--app-font);letter-spacing:-.04em}
+html.styled .q-settings::backdrop {background:#000a}
+html.styled .q-settings li {border-color:var(--rule)}
+html.styled .q-settings li>span {color:var(--accent);font-weight:630;font-variant-numeric:tabular-nums}
+html.styled :is(.q-settings li small,.q-playstatus) {color:var(--sub);font-family:var(--app-font)}
+html.styled :is(.rr-board h1,.rr-phone h1,.rr-ticket h3,.rr-count) {
+  color:var(--fg);
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  font-weight:760;
+  letter-spacing:-.045em;
+}
+
+/* 음반 */
+html.styled .q-music .q-visual {
+  background:radial-gradient(circle,var(--raised) 0%,transparent 76%),var(--surface);
+  overflow:hidden;
+}
+html.styled .q-record {stroke:none;width:100%}
+html.styled .q-record>:is(path,ellipse,circle) {display:none}
+html.styled .q-disc>circle:first-child {fill:#101115;stroke:#ffffff35;stroke-width:1.2px}
+html.styled .q-disc>g:first-of-type {stroke:#ffffff23;stroke-width:1.2px}
+html.styled .q-disc>g:last-of-type {fill:var(--sub);opacity:.28}
+html.styled .q-disc>circle:nth-last-child(2) {fill:var(--cta)}
+html.styled .q-disc>circle:last-child {stroke:var(--cta-ink);opacity:.28;stroke-width:1.5px}
+html.styled .q-record>g:last-child {fill:var(--cta-ink)}
+
+/* 응원 경마 */
+html.styled :is(.rr-board,.rr-phone) {
+  --rr-line:1px solid var(--rule);
+  --rr-ink:var(--fg);
+  --rr-yellow:var(--accent);
+  font-family:var(--app-font);
+  font-weight:560;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+html.styled :is(.rr-board,.rr-phone) :is(h1,h2,h3,strong,p,button) {font-family:var(--app-font)}
+html.styled :is(.rr-board,.rr-phone) p {font-weight:530}
+html.styled :is(.rr-board,.rr-phone) :is(h2,h3,strong,.rr-label) {font-weight:690}
+html.styled .rr-team-0 {--rr-color:var(--team1)}
+html.styled .rr-team-1 {--rr-color:var(--team2)}
+html.styled .rr-team-2 {--rr-color:var(--team3)}
+html.styled .rr-team-3 {--rr-color:var(--team4)}
+html.styled .rr-intro {--rr-color:var(--accent)}
+html.styled :is(.rr-team-0,.rr-team-1,.rr-team-2,.rr-team-3,.rr-intro) {
+  --rr-ink2:var(--rr-color);
+  --rr-tint:color-mix(in srgb,var(--rr-color) 11%,var(--surface));
+}
+html.styled :is(.rr-board,.rr-phone) :is(.rr-hint,.rr-note,.rr-legend,.rr-guidance) {
+  color:var(--sub);
+  background:none;
+  text-shadow:none;
+  line-height:1.35;
+}
+html.styled :is(.rr-ticket,.rr-dial,.rr-track) {
+  border:var(--rr-line);
+  background:var(--surface);
+  box-shadow:none;
+  border-radius:var(--radius);
+}
+html.styled :is(.rr-ticket header,.rr-scene) {background:var(--rr-tint)}
+html.styled .rr-ticket h3 {color:var(--rr-color)}
+html.styled .rr-ticket .rr-qr {margin-block:1vh;background:white}
+html.styled .rr-status {color:var(--sub);font-size:clamp(15px,min(6.45cqw,1.55vw),30px)}
+html.styled .rr-status::before {border:0;background:currentColor}
+html.styled .rr-connected .rr-status {color:#88edbd}
+html.styled .rr-meter {
+  background:color-mix(in srgb,var(--fg) 12%,var(--surface));
+  border:none;
+  border-radius:4px;
+}
+html.styled .rr-meter::after {
+  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--surface) calc(10% - 2px) 10%);
+}
+html.styled .rr-horse>g {stroke:#101115;stroke-width:3px}
+html.styled .rr-horse .rr-rider {display:none}
+html.styled .rr-horse text {font-family:var(--app-font);font-weight:760;fill:#111;stroke:none}
+html.styled .rr-horse>ellipse {fill:#000;opacity:.42}
+html.styled .rr-time {
+  background:none;
+  border-left:1px solid var(--rule);
+  border-radius:0;
+  padding:0 0 0 .8em;
+  font-weight:680;
+  line-height:1.25;
+}
+html.styled .rr-count {background:#000b;color:var(--accent)}
+html.styled .rr-track .rr-lane {background:none}
+html.styled .rr-lane+.rr-lane {border-top:var(--rr-line)}
+html.styled .rr-stats {box-shadow:inset 4px 0 var(--rr-color)}
+html.styled .rr-stats strong {background:none;color:var(--fg);border-radius:5px}
+html.styled .rr-path {
+  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--rule) calc(10% - 1px) 10%) 0 83%/100% 14% no-repeat,
+    repeating-linear-gradient(90deg,var(--rule) 0 14px, transparent 14px 24px) 0 84%/100% 2px no-repeat;
+}
+html.styled .rr-path::after {border:0;opacity:.68}
+html.styled .rr-winner .rr-stats {background:var(--rr-tint)}
+html.styled .rr-winner .rr-stats strong {background:var(--accent);color:var(--surface);outline:0}
+html.styled .rr-winner .rr-path {background-color:var(--rr-tint)}
+html.styled .rr-number {font-weight:700}
+html.styled .rr-intro .rr-scene>svg {stroke:var(--fg);stroke-width:3}
+html.styled .rr-intro .rr-scene>svg>path {stroke:var(--accent)}
+html.styled .rr-intro .rr-scene g {stroke:var(--surface)}
+html.styled .rr-intro .rr-scene g>path:first-child {fill:var(--accent)}
+html.styled .rr-intro .rr-scene g>rect {fill:var(--sub)}
+
+/* 공통 조작 버튼 */
+html.styled :is(.q-stage .q-btn,.rr-board button,.rr-phone button) {
+  border:1px solid var(--rule);
+  border-radius:min(.52em,var(--radius));
+  background:var(--raised);
+  color:var(--fg);
+  font-weight:640;
+  box-shadow:none;
+  letter-spacing:-.025em;
+}
+html.styled :is(.q-stage .q-btn.q-yellow,.rr-board button.rr-main,.rr-phone button.rr-main) {
+  background:var(--cta);
+  border-color:transparent;
+  color:var(--cta-ink);
+}
+html.styled .q-stage .q-btn[data-on] {color:var(--accent);border-color:var(--accent)}
+html.styled .rr-phone.rr-recording button.rr-main {background:var(--raised);color:var(--fg);border:1px solid var(--rule)}
+html.styled .rr-board .rr-tools button:disabled {background:var(--raised);color:var(--sub);border-color:var(--rule)}
+html.styled :is(.rr-board,.rr-phone,.q-stage) :is(a,button):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+html.styled :is(.rr-board,.rr-phone,.q-stage) button:active:not(:disabled) {transform:translateY(1px);box-shadow:none}
+@media (hover:hover) {
+  html.styled :is(.rr-board,.rr-phone,.q-stage) button:hover:not(:disabled) {border-color:var(--accent);filter:brightness(1.08)}
+}
+@media (max-width:760px) {
+  html.styled .rr-status {font-size:clamp(12px,8.25cqw,17px)}
+  html.styled .rr-tools button {font-size:16px}
+  html.styled .rr-top .rr-time {border:0;padding:0}
+  html.styled .rr-phone .rr-readout {padding:14px}
+}
+
+/* 크리스마스 */
+html[data-theme=winter] :is(.q-stage.q-music,.q-movie .q-main,.rr-ticket,.rr-dial,.rr-track) {
+  box-shadow:0 7px 24px #3663791c;
+}
+html[data-theme=winter] .q-music .q-visual {
+  background:
+    radial-gradient(white 1.8px,transparent 2.4px) 0 0/66px 58px,
+    radial-gradient(white 1px,transparent 1.6px) 25px 20px/53px 41px,
+    linear-gradient(#c2e9f8,#edf9ff);
+}
+html[data-theme=winter] .q-record>:is(path,ellipse) {display:block;fill:var(--cta)}
+html[data-theme=winter] .q-record>path:first-child {fill:none;stroke:var(--cta)}
+html[data-theme=winter] .q-record>path:nth-of-type(3),
+html[data-theme=winter] .q-record>path:nth-of-type(4) {fill:#ffce56;stroke:#bc7115;stroke-width:2px}
+html[data-theme=winter] .q-disc>circle:first-child {fill:#124737;stroke:#092f25}
+html[data-theme=winter] .q-disc>g:last-of-type {fill:#e2fff2;opacity:.25}
+html[data-theme=winter] .q-stage .q-btn:disabled {opacity:.66}
+html[data-theme=winter] .q-stage .q-btn[data-on] {background:#e1f3e7;border-color:var(--team3);color:var(--team3)}
+html[data-theme=winter] :is(.rr-board h1,.rr-phone h1,.rr-time) {
+  text-shadow:0 2px 0 white,0 0 10px #fffe;
+}
+html[data-theme=winter] :is(.rr-board,.rr-phone) :is(.rr-hint,.rr-legend,.rr-note) {
+  color:var(--fg);
+  background:#fffc;
+  border-radius:12px;
+}
+html[data-theme=winter] .rr-board .rr-hint {padding:.24em .75em}
+html[data-theme=winter] .rr-connected .rr-status {color:var(--team3)}
+html[data-theme=winter] .rr-horse text {fill:white}
+html[data-theme=winter] .rr-horse>ellipse {fill:#27505b;opacity:.16}
+html[data-theme=winter] .rr-path::after {
+  opacity:1;
+  background-image:repeating-conic-gradient(var(--cta) 0 25%,white 0 50%);
+}
+html[data-theme=winter] .rr-track .rr-count {background:#f6fcffdc;color:var(--accent)}
+html[data-theme=winter] .rr-intro .rr-scene g {stroke:var(--fg)}
+html[data-theme=winter] .rr-intro .rr-scene g>rect {fill:#ffcf62}
+@media (min-width:801px) {
+  html[data-theme=winter] :is(.q-stage,.rr-board) {max-width:calc(100vw - 2 * var(--doll))}
+  html[data-theme=winter] .rr-lane {grid-template-columns:clamp(184px,17vw,330px) 1fr}
+  html[data-theme=winter] .rr-stats h3::after {white-space:nowrap}
+}
+@media (min-width:801px) and (aspect-ratio > 4/5) {
+  html[data-theme=winter] .q-music .q-visual {width:39%}
+  html[data-theme=winter] .q-music .q-main {max-width:61%}
+}

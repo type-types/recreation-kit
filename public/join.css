@@ -1,0 +1,210 @@
+.join-view {
+  --join-inset: clamp(16px, 5vw, 26px);
+  --join-light: var(--raised, #f3f8ff);
+  --join-text: var(--sub, #415779);
+  --join-line: var(--rule, #a0b5d3);
+  --join-alert: var(--accent, #ab1429);
+  --join-radius: calc(var(--radius, 18px) * .7);
+  min-height: 100svh;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+}
+.join-view .join-notice,.join-view .join-sheet {width: min(100%, 448px)}
+.join-view .join-notice {margin: 0; line-height: 1.5; text-align: center}
+.join-view .join-sheet {padding: 0; overflow: hidden}
+.join-sheet header,.join-team,.join-fields label,.join-photo-label {display: flex; align-items: center; justify-content: space-between}
+.join-sheet header {
+  height: clamp(78px, 11svh, 100px);
+  padding: 0 var(--join-inset);
+  background-color: var(--tint);
+  background-image: radial-gradient(#fff9 1.5px, transparent 1.7px);
+  background-size: 11px 11px;
+  border-bottom: var(--border);
+}
+.join-team {height: 100%; gap: 8px}
+.join-team h1 {margin: 0; font-size: clamp(36px, 9vw, 46px); line-height: 1; font-weight: 400}
+.join-mascot {height: 92%; align-self: end}
+.join-mascot .mascot {display: block; height: 100%; aspect-ratio: 7 / 6}
+.join-clock {text-align: right; font: 630 14px/1.25 var(--app-font)}
+#join-time {display: block; font-size: clamp(30px, 8.4vw, 37px); letter-spacing: -.035em; font-weight: 730; font-variant-numeric: tabular-nums}
+#join-time.ending {color: var(--join-alert)}
+.join-fields {padding: var(--join-inset)}
+.join-fields p,.join-fields small,.join-conflict {font: 550 15px/1.45 var(--app-font); letter-spacing: -.024em; margin: 0}
+.join-fields label,.join-photo-label {margin-bottom: 8px}
+.join-photo-label {margin-top: 18px}
+.join-fields small,.join-fields .join-hint {color: var(--join-text); font-size: 14px; white-space: pre-wrap}
+#join-name,.join-photo {
+  width: 100%;
+  border: 1.5px solid var(--join-line);
+  border-radius: var(--join-radius);
+  background: var(--join-light);
+}
+#join-name {
+  font: 600 18px/1.25 var(--app-font);
+  letter-spacing: -.02em;
+  color: inherit;
+  min-height: 50px;
+  padding: 10px 13px;
+}
+#join-name::placeholder {color: var(--join-text); opacity: .95; font-weight: 480; font-size: 16px}
+.join-photo {
+  height: clamp(122px, 21svh, 215px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-style: dashed;
+  overflow: hidden;
+  padding: 0;
+}
+.join-photo img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain}
+.join-photo>span {display: grid; justify-items: center; gap: 5px; font-size: 17px}
+.join-photo svg {width: clamp(52px, 8svh, 73px)}
+.join-photo.has-photo {border-style: solid}
+.join-photo.has-photo>span {
+  position: absolute; bottom: 8px; right: 8px; border-radius: 7px;
+  padding: 7px 10px; background: #10182fd9; color: white;
+  font: 620 14px/1.35 var(--app-font);
+}
+.join-photo.has-photo svg,.join-fields p:empty {display: none}
+.join-fields .join-error {color: var(--join-alert); font-weight: 640; margin-top: 12px}
+.join-fields #join-save {width: 100%; min-height: 52px; font-size: 20px; margin-top: 20px}
+.join-fields #join-save:disabled {background: var(--join-light); color: var(--join-text); box-shadow: none; border: 1px solid var(--join-line)}
+.join-fields .join-hint {margin-top: 13px; text-align: center}
+.join-conflict {display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px}
+.join-conflict [role=alert] {grid-column: 1/-1; display: flex; gap: 9px; align-items: center; color: var(--join-alert)}
+.join-conflict img {width: 70px; height: 70px; object-fit: contain}
+.join-conflict button {min-height: 45px; padding: 4px; border: 1px solid var(--join-line); border-radius: 8px; background: var(--join-light)}
+.styled .join-mascot {display: none}
+.styled .join-sheet header {background: color-mix(in srgb, var(--color) 9%, var(--surface))}
+.styled .join-team h1 {font-weight: 760; color: var(--color)}
+.styled .join-fields label,.styled .join-photo-label {font-weight: 690}
+.festive .join-team h1 {font: 400 46px/1 var(--app-font)}
+.festive .join-view .join-sheet {box-shadow: 0 8px 32px #15485617; border-color: white}
+@media(max-width: 800px) {
+  .festive .join-view {padding-bottom: calc(var(--doll) * 1.35 + 15px)}
+}
+@media(max-height: 719px) {
+  .join-view {--join-inset: 14px}
+  .join-sheet header {height: 69px}
+  .join-photo-label,.join-fields #join-save,.join-fields .join-hint {margin-top: 12px}
+  .join-photo {height: 115px}
+}
+@media(max-height: 640px) {
+  .festive body[data-mode=join] {--doll: min(19vw, 11svh)}
+  .join-sheet header {height: 62px}
+  .join-fields .join-intro {font-size: 15px}
+  .join-photo {height: 99px}
+}
+.join-fields.join-chooser h2 {font-size: clamp(21px, 5.4vw, 26px); margin: 0 0 18px; letter-spacing: -.035em}
+.join-members {display: grid; gap: 10px}
+.join-members button {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; min-height: clamp(52px, 8svh, 74px); text-align: left; gap: 8px;
+  border: 1px solid var(--join-line); border-radius: var(--join-radius); background: var(--join-light);
+  font-size: clamp(19px, 5.5vw, 24px);
+}
+.join-members button span {overflow-wrap: anywhere}
+.join-members .ico {color: var(--accent, var(--ink))}
+.join-members button.taken {color: var(--join-text); background: none; border-style: dashed}
+.join-members .taken .ico {display: none}
+.join-members .taken small {white-space: nowrap}
+.join-members button:not(:disabled):active {border-color: var(--color); background: var(--surface, var(--tint))}
+.styled .join-members button {font-weight: 660}
+.join-identity {display: flex; align-items: center; justify-content: space-between; margin: -8px 0 10px; gap: 8px; min-height: 42px}
+.join-self {font-size: 20px; color: var(--color, var(--ink))}
+html:not(.styled) .join-self {color: var(--ink); font-weight: 400}
+#join-release {white-space: nowrap; min-height: 44px; padding: 0 5px; color: var(--join-text); font: 600 15px/1 var(--app-font); text-decoration: underline; text-underline-offset: 4px}
+@media(max-height: 640px) {
+  .join-identity {margin: -11px 0 3px}
+  .join-members {gap: 7px}
+  .join-members button {min-height: 48px; padding: 8px 12px}
+}
+
+/* 운영진이 공개한 팀을 휴대폰에서 확인합니다. */
+.join-view .ready-card {
+  isolation:isolate;
+  --ready-color:#097947;
+  --ready-ink:#fff;
+  position:relative;
+  width:min(100%,398px);
+  text-align:center;
+  overflow:visible;
+}
+[data-theme=packet] .ready-card{--ready-color:#6de2b7;--ready-ink:#142922}
+.ready-content{position:relative;z-index:1;padding:clamp(16px,3.4svh,30px) var(--join-inset) clamp(19px,3.5svh,32px)}
+.ready-badge{width:clamp(104px,14.8svh,138px);margin:auto;color:#f0b527}
+.ready-badge svg{display:block;width:100%;overflow:visible}
+.ready-title{
+  font:400 clamp(66px,min(20vw,10.2svh),90px)/1.05 var(--app-font);
+  margin:.08em 0 .1em;color:var(--ink);letter-spacing:-.035em
+}
+.festive .ready-title{color:var(--accent)}
+[data-theme=packet] .ready-title{font-family:var(--app-font);font-weight:830;letter-spacing:-.07em}
+.ready-message{font:640 clamp(15px,4.2vw,18px)/1.42 var(--app-font);margin:0;letter-spacing:-.04em;text-wrap:balance}
+.ready-picture{
+  height:clamp(130px,24.5svh,248px);
+  background:color-mix(in srgb,var(--color) 10%,var(--surface,white));
+  display:grid;place-items:center;overflow:hidden;border-radius:var(--join-radius);
+  border:1px solid var(--join-line);margin:clamp(14px,2.6svh,24px) 0 clamp(12px,2svh,20px)
+}
+.ready-picture img,.ready-picture svg{width:100%;height:100%;min-height:0;object-fit:contain}
+.ready-picture svg{width:82%;height:87%}
+.ready-name{display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.15}
+.ready-name span{flex:none;font:720 16px/1 var(--app-font);padding:.38em .58em;background:var(--tint);border-radius:.5em}
+.styled .ready-name span{color:var(--color);background:color-mix(in srgb,var(--color) 10%,var(--surface))}
+.ready-name bdi{font-size:clamp(22px,6.3vw,30px);letter-spacing:-.04em}
+.styled .ready-name bdi{font-weight:780}
+.ready-name bdi:empty{display:none}
+.ready-name:has(bdi:empty) span{font-size:20px}
+.ready-card button{margin:12px auto -8px;min-height:44px}
+.ready-confetti{pointer-events:none;position:absolute;inset:-11svh -24% -6svh;overflow:hidden}
+.ready-confetti i{position:absolute;left:50%;top:calc(11svh + 105px);width:8px;height:15px;border-radius:2px;background:var(--color)}
+.ready-confetti i:nth-child(4n+1){background:#ef5265}
+.ready-confetti i:nth-child(4n+2){background:#ffbd2b;border-radius:50%;height:9px}
+.ready-confetti i:nth-child(4n+3){background:#17b781}
+.previewing .join-view{min-height:calc(100svh - var(--bar))}
+@media(max-width:800px){
+ .previewing .join-view{min-height:calc(100svh - 119px)}
+ .previewing .ready-content{padding-block:15px}
+ .previewing .ready-picture{height:clamp(100px,20svh,186px);margin-block:12px}
+}
+@media(max-height:660px){
+ .ready-content{padding-block:14px}
+ .ready-title{font-size:57px}
+ .ready-badge{width:90px}
+ .ready-picture{height:20svh;margin-block:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ready-card{animation:ready-land .47s cubic-bezier(.2,.88,.32,1.14) backwards}
+ .ready-badge{animation:ready-stamp .55s .12s cubic-bezier(.2,.88,.2,1.4) backwards}
+ .ready-check{stroke-dasharray:1;animation:ready-mark .32s .34s ease-out backwards}
+ .ready-star{transform-origin:center;animation:ready-stamp .58s .41s cubic-bezier(.26,.9,.34,1.35) backwards}
+ .ready-title{animation:ready-stamp .64s .37s cubic-bezier(.17,.91,.27,1.32) backwards}
+ .ready-message{animation:ready-land .4s .68s ease-out backwards}
+ .ready-picture{animation:ready-land .54s .78s ease-out backwards}
+ .ready-name{animation:ready-land .48s .93s ease-out backwards}
+}
+@keyframes ready-land{from{transform:translateY(22px) scale(.96);opacity:0}}
+@keyframes ready-mark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ready-stamp{from{transform:scale(.42) rotate(-7deg);opacity:0}to{transform:none;opacity:1}}
+.join-members:has(button:nth-child(7)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.join-members:has(button:nth-child(7)) button {
+  min-height: clamp(52px, 8svh, 66px);
+  padding: 8px 10px;
+  font-size: clamp(16px, 4.6vw, 20px);
+  gap: 4px;
+}
+.join-members:has(button:nth-child(7)) .taken {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.join-members:has(button:nth-child(7)) .taken small {font-size: 12px}

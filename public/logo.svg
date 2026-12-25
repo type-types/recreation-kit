@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 60" fill="#fff" fill-rule="evenodd" role="img" aria-label="Recreation Kit">
+  <path d="M16 10h29a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H16A12 12 0 0 1 4 38V22a12 12 0 0 1 12-12ZM20 20v7h-7v6h7v7h6v-7h7v-6h-7v-7ZM46 20a4 4 0 1 0 .01 8A4 4 0 0 0 46 20ZM41 32a4 4 0 1 0 .01 8A4 4 0 0 0 41 32Z"/>
+  <g transform="translate(7 0) skewX(-9)">
+    <path d="M61 8h25q17 0 17 15 0 10-10 14l11 15H87l-9-14h-3v14H61Zm14 11v9h9q5 0 5-5 0-4-5-4Z"/>
+    <path d="M108 8h14v16l15-16h17l-20 21 20 23h-18l-14-18v18h-14Z"/>
+  </g>
+</svg>

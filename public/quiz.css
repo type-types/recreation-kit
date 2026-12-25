@@ -1,0 +1,268 @@
+.q-stage {
+  --q-ink: #152142;
+  --q-yellow: #ffda59;
+  --q-view: var(--quiz-height, calc(100dvh - 70px));
+  --q-gap: clamp(13px, 2.6vmin, 30px);
+  --q-round: clamp(19px, 3vmin, 34px);
+  --q-edge: 3px solid var(--q-ink);
+  --q-step: 0 6px 0 var(--q-ink);
+  box-sizing: border-box;
+  color: var(--q-ink);
+  font: 400 clamp(18px, 2.7vmin, 32px)/1.14 var(--app-font);
+  width: min(100%, 1520px, 157vh);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--q-gap);
+  padding: var(--q-gap) 14px calc(var(--q-gap) + 8px);
+  height: var(--q-view);
+  min-height: 490px;
+  text-align: center;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+}
+.q-stage *, .q-stage *::before, .q-stage *::after {box-sizing: border-box}
+.q-stage [hidden] {display: none !important}
+.q-stage :is(h1,h2,p,ol) {margin: 0; padding: 0; font: inherit}
+.q-stage a {color: #204aaf}
+.q-stage .q-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  min-height: 2.2em;
+  padding: .2em .65em;
+  border: var(--q-edge);
+  border-radius: .6em;
+  background: white;
+  color: var(--q-ink);
+  box-shadow: 0 4px 0 var(--q-ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .12s, box-shadow .12s;
+}
+.q-stage .q-yellow {background: var(--q-yellow)}
+.q-stage .q-btn[data-on] {background: #9cf4d8}
+.q-stage .q-btn:hover:not(:disabled) {transform: translateY(-2px); box-shadow: var(--q-step)}
+.q-stage .q-btn:active:not(:disabled) {transform: translateY(3px); box-shadow: 0 1px 0 var(--q-ink)}
+.q-stage .q-btn:disabled {opacity: .48; cursor: default; box-shadow: 0 2px 0 var(--q-ink)}
+.q-stage :is(a,button):focus-visible {outline: 4px solid #375cff; outline-offset: 5px}
+.q-main, .q-stage.q-music, .q-settings {
+  background: white;
+  border: var(--q-edge);
+  border-radius: var(--q-round);
+  box-shadow: var(--q-step);
+}
+.q-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 48%;
+  max-width: 54%;
+  min-width: 0;
+  max-height: 100%;
+  padding: clamp(18px, 4vmin, 44px);
+  gap: clamp(8px, 1.45vmin, 18px);
+}
+.q-top {display: flex; justify-content: space-between; align-items: center; gap: .35em}
+.q-top h1 {font-size: 1.39em}
+.q-progress {display: flex; gap: .18em}
+.q-progress i {flex: 1; height: .39em; background: #dfe6f4; border-radius: 1em}
+.q-progress .q-done {background: #2e65d3}
+.q-center {display: grid; align-content: center; justify-items: center; flex: 1; gap: .4em}
+.q-counter {
+  background: var(--q-ink);
+  color: white;
+  padding: .16em .72em .09em;
+  line-height: 1.16;
+  border-radius: 1em;
+  font-size: 1.17em;
+  letter-spacing: .02em;
+}
+.q-prompt {font-size: clamp(28px, 5.9vmin, 69px); line-height: 1.1; overflow-wrap: anywhere}
+.q-revealed .q-prompt {color: #c31d49; animation: q-pop .28s both}
+.q-meta {font-size: 1.3em; color: #314975; line-height: 1.1}
+.q-meta:empty {display: none}
+.q-nav, .q-clips, .q-repeat {display: flex; justify-content: center; gap: .53em}
+.q-nav .q-btn {flex: 1 0 0; font-size: 1.1em; padding-inline: .28em}
+.q-nav .q-yellow {flex-grow: 2; font-size: 1.25em}
+.q-visual {display: flex; align-items: center; justify-content: center; width: 46%; min-width: 0; height: 100%}
+.q-poster {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  border: var(--q-edge);
+  border-radius: 15px;
+  box-shadow: var(--q-step);
+}
+.q-movie .q-main {min-height: 72%}
+.q-movie .q-center {padding: .92em 0; gap: .72em}
+.q-movie.q-revealed .q-prompt {font-size: 2.37em}
+.q-missing {background: white; padding: 1em; border-radius: .6em}
+.q-stage.q-music {
+  width: min(calc(100% - 28px), 1460px, 154vh);
+  height: min(calc(var(--q-view) - 66px), 75vh, 810px);
+  margin-block: clamp(12px, calc((var(--q-view) - max(470px, min(var(--q-view) - 66px, 75vh, 810px))) / 2 - 4px), 12vh);
+  min-height: 470px;
+  padding: 0;
+  gap: 0;
+}
+.q-music .q-visual {
+  width: 44%;
+  border-radius: calc(var(--q-round) - 3px) 0 0 calc(var(--q-round) - 3px);
+  background: radial-gradient(#edaf28 1.6px, transparent 1.8px) 0 0/16px 16px, var(--q-yellow);
+  border-right: var(--q-edge);
+}
+.q-music .q-main {
+  flex: 1;
+  max-width: 56%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  height: 100%;
+  padding: clamp(14px, 3.6vmin, 40px);
+}
+.q-stage .q-btn.q-config {font-size: .78em; min-height: 42px; background: #e4f3ff; border-width: 2px; box-shadow: 0 2px 0}
+.q-record {width: 92%; max-height: 94%; overflow: visible}
+.q-disc {transform-origin: 218px 200px; animation: q-spin 2.3s linear infinite; animation-play-state: paused}
+.q-playing .q-disc {animation-play-state: running}
+.q-clips .q-btn {flex: 1; background: #345cd9; color: white; font-size: 1.17em}
+.q-clips .q-btn[data-on] {background: #007558}
+.q-clips .q-btn span {font: bold .66em/1 system-ui,sans-serif; transform: translateY(-.04em)}
+.q-repeat {margin-top: .65em; font-size: .9em}
+.q-repeat .q-btn {flex: 1; background: #f1f6ff; border-width: 2px; box-shadow: 0 2px 0}
+.q-playstatus {font: 600 max(13px, .71em)/1.34 system-ui, sans-serif; color: #34476b; padding-top: .6em; min-height: 2em}
+.q-settings {
+  width: min(820px, 96vw);
+  max-width: 96vw;
+  max-height: 93dvh;
+  padding: 0 clamp(12px,3vw,28px) 12px;
+  font: 16px/1.4 system-ui, sans-serif;
+  text-align: left;
+  color: var(--q-ink);
+  overscroll-behavior: contain;
+}
+.q-settings::backdrop {background: #0c1c43ad}
+.q-settings .q-setup-head, .q-settings .q-tools {display: flex; align-items: center; gap: .9em}
+.q-settings .q-setup-head {justify-content: space-between; position: sticky; top: 0; padding-block: 16px; background: white}
+.q-settings .q-tools {padding-block: 1em}
+.q-settings .q-tools [role=status] {font-size: .9em}
+.q-settings h2 {font: 400 1.55em system-ui,sans-serif}
+.q-settings .q-btn {font-weight: 700; min-height: 40px; border-width: 2px; box-shadow: 0 2px 0}
+.q-settings ol {list-style: none}
+.q-settings li {display: grid; grid-template-columns: 3.5em minmax(0,1fr) auto; align-items: center; gap: .65em; padding: .63em 0; border-top: 1px solid #cfd8e7}
+.q-settings li div {min-width: 0; overflow-wrap: anywhere}
+.q-settings li small {display: block; color: #485874}
+@keyframes q-spin {to {transform: rotate(360deg)}}
+@keyframes q-pop {from {transform: scale(.85)} 75% {transform: scale(1.06)} to {transform: scale(1)}}
+@media (max-width: 940px) {
+  .q-stage {font-size: clamp(17px, 2.35vw, 22px)}
+  .q-prompt {font-size: 2em}
+  .q-stage .q-main {padding: 17px}
+  .q-stage .q-btn {min-height: 43px}
+  .q-playstatus {font-size: 13px}
+}
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .q-stage {flex-direction: column; width: min(620px, 95%); height: auto; min-height: 0; margin-block: 10px 22px; padding: 0}
+  .q-stage .q-visual {width: 100%; height: clamp(245px, 48dvh, 550px)}
+  .q-music .q-visual {
+    height: clamp(120px, 24dvh, 280px);
+    border-radius: calc(var(--q-round) - 3px) calc(var(--q-round) - 3px) 0 0;
+    border: 0;
+    border-bottom: var(--q-edge);
+  }
+  .q-stage .q-main {width: 100%; max-width: none; min-height: 0; flex: auto; padding: 14px; gap: 10px}
+  .q-top h1 {font-size: 1.25em}
+  .q-stage .q-config {padding-inline: .35em}
+  .q-music .q-center {min-height: 102px}
+  .q-music .q-prompt {font-size: 1.84em}
+  .q-stage .q-meta {font-size: 1.16em}
+  .q-movie .q-center {padding: .18em 0}
+  .q-movie.q-revealed .q-prompt {font-size: 1.9em}
+  .q-stage .q-nav {font-size: .92em}
+  .q-stage .q-clips {font-size: .95em}
+  .q-settings {font-size: 14px}
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .q-movie .q-visual {height: max(200px, calc(100dvh - 412px))}
+  .q-stage .q-main {padding: 12px; gap: 8px}
+  .q-music .q-visual {height: 18dvh}
+  .q-movie.q-revealed .q-prompt {font-size: 1.75em}
+  .q-stage .q-meta {font-size: 1.05em}
+  .q-stage .q-center {gap: .35em}
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-stage *, .q-stage *::before, .q-stage *::after {animation: none !important; transition: none !important}
+}
+
+.q-nav .q-btn{white-space:nowrap}
+.q-nav [data-next]{flex-basis:auto}
+.q-stage .q-meta{overflow-wrap:anywhere}
+.q-stage .q-prompt{font-size:clamp(26px,min(3.65vw,5.8vh),63px)}
+.q-parts{
+ display:grid;grid-template-rows:repeat(3,minmax(0,1fr));place-items:center;
+ width:100%;height:78%;gap:3%;padding:6% 4%;background:var(--surface,white);
+ border:var(--q-edge);border-radius:var(--q-round);box-shadow:var(--q-step)
+}
+.q-parts canvas{display:block;max-width:100%;max-height:100%;height:100%;object-fit:contain}
+.quiz-editor .q-setup-head,.parts-editor .q-setup-head{z-index:3}
+.quiz-editor .q-setup-head h2{margin-right:auto}
+.quiz-editor li section{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.quiz-editor li>div{display:flex;flex-wrap:wrap;gap:5px}
+.quiz-editor li>div input{
+ width:0;min-width:0;flex:1;border-radius:9px;border:1px solid var(--rule,#cbd2de);
+ padding:.55em .7em;background:var(--raised,white);color:var(--q-ink);font:inherit
+}
+.quiz-editor li small{width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.quiz-editor .q-tools{position:sticky;top:72px;background:var(--surface,white);z-index:1}
+.quiz-editor p{font-size:.95em;margin-top:4px}
+.quiz-editor .q-tools [role=status]{overflow-wrap:anywhere}
+.parts-editor{width:fit-content;max-width:94vw}
+.parts-preview{position:relative;width:fit-content;margin:14px auto;user-select:none;touch-action:none}
+.parts-preview img{display:block;width:auto;height:auto;max-height:57dvh;max-width:min(80vw,820px)}
+.parts-preview div{
+ position:absolute;cursor:move;touch-action:none;
+ outline:2px solid #fff;box-shadow:0 0 0 4px #10162999;background:#ffffff14
+}
+.parts-preview div:focus-visible{outline-color:#fada47;z-index:1}
+.parts-preview div b{position:absolute;right:100%;top:0;margin-right:5px;padding:2px;background:#131826dd;color:#fff;font-size:14px;white-space:nowrap}
+.parts-preview i{position:absolute;right:-10px;bottom:-10px;width:20px;height:20px;border-radius:50%;background:#fada47;box-shadow:0 0 0 2px #19232d;cursor:nwse-resize}
+.parts-editor .q-tools{justify-content:space-between}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .q-faces .q-visual{height:clamp(190px,39dvh,400px)}
+ .q-parts{height:100%;padding:3%}
+ .q-top{flex-wrap:wrap}
+ .q-stage .q-nav .q-btn{font-size:1em}
+ .q-stage .q-meta{font-size:1em}
+ .q-stage .q-btn.q-config{font-size:.79em}
+ .quiz-editor li{grid-template-columns:3.3em minmax(0,1fr);gap:5px}
+ .quiz-editor li section{grid-column:2;justify-content:flex-start}
+ .quiz-editor .q-setup-head{gap:6px}
+ .quiz-editor .q-setup-head h2{font-size:18px}
+ .quiz-editor .q-tools{top:72px;padding-block:8px}
+ .quiz-editor li>div input{font-size:16px;padding-inline:6px;flex-basis:100%}
+ .q-stage .q-settings .q-btn{padding:.35em .55em;min-height:40px}
+}
+@media(max-width:360px){
+ .q-settings.quiz-editor{padding-inline:8px}
+ .quiz-editor li{grid-template-columns:3em minmax(0,1fr)}
+}
+
+.q-empty :is(.q-progress,.q-counter,.q-nav,.q-player),
+.q-empty.q-movie .q-visual{display:none}
+.q-empty.q-movie .q-main{max-width:760px;min-height:0;padding-block:clamp(30px,9vh,95px)}
+.q-empty .q-top{display:contents}
+.q-empty .q-config{order:1;align-self:center}
+.q-stage.q-empty .q-prompt{font-size:1.6em}
+.q-stage.q-empty .q-meta{max-width:26em;line-height:1.5;font-size:.88em}
+.q-stage.q-empty .q-btn.q-config{font-size:1em;margin-top:1em}
+.quiz-editor li{scroll-margin-block:150px 30px}
+
+.q-credit{font-size:clamp(12px,1.6vmin,17px);line-height:1.4;overflow-wrap:anywhere}
+.q-stage .q-credit a{color:inherit;text-underline-offset:.16em}

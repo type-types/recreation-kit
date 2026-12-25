@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55c6ff"/><stop offset=".5" stop-color="#a2e6ff"/><stop offset=".84" stop-color="#f5fded"/></linearGradient>
+  <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#78d968"/><stop offset="1" stop-color="#47c889"/></linearGradient>
+  <pattern id="crowd" patternUnits="userSpaceOnUse" width="92" height="42">
+   <rect width="92" height="42" fill="#738ecd"/>
+   <path fill="#516eb2" d="M0 17h92v5H0zM0 38h92v4H0z"/>
+   <g fill="#d6edff"><circle r="6" cx="9" cy="9"/><circle r="6" cx="57" cy="9"/><circle r="7" cx="39" cy="29"/><circle r="6" cx="84" cy="31"/></g>
+   <g fill="#ffdb72"><circle r="7" cx="31" cy="9"/><circle r="6" cx="16" cy="29"/></g>
+   <circle fill="#ff937f" r="7" cx="78" cy="9"/><circle fill="#7eead6" r="6" cx="62" cy="29"/>
+  </pattern>
+  <pattern id="stripes" patternUnits="userSpaceOnUse" width="80" height="30" patternTransform="skewX(-40)"><path d="M0 0h34v30H0z" fill="#fff" opacity=".21"/></pattern>
+  <g id="cloud">
+   <path fill="#dbf7ff" d="M0 127V16Q101 -30 129 63C171 34 216 67 219 94Q265 77 293 110H407Q420 119 407 127Z"/>
+   <path fill="#fff" d="M0 108V0C67 -30 123 7 126 54Q186 22 212 84Q252 66 288 108Z"/>
+   <path stroke="white" stroke-width="8" stroke-linecap="round" d="M30 155h55m15 0h83"/>
+  </g>
+  <g id="light">
+   <path stroke="#83b8d5" stroke-width="10" d="M39 74v225M64 74v225M44 82l18 38-18 38 18 38-18 38"/>
+   <rect width="104" height="76" rx="6" fill="#83b8d5"/>
+   <path stroke="#fffdf2" stroke-linecap="round" stroke-width="16" stroke-dasharray="1 21" d="M19 16H99M19 38H99M19 60H99"/>
+  </g>
+  <g id="side">
+   <use href="#cloud" transform="translate(0 230)"/>
+   <use href="#cloud" transform="translate(0 506) scale(.58)"/>
+   <use href="#light" transform="translate(12 412) rotate(-12)"/>
+   <path d="M0 590Q187 700 800 665V823H0Z" fill="url(#crowd)"/>
+   <path d="M0 590Q185 690 800 655M0 642Q187 742 800 707" fill="none" stroke="#e5faff" stroke-width="11"/>
+   <path d="M0 714Q380 770 800 743V800H0Z" fill="#2ba3cd"/>
+   <path d="M0 719Q380 775 801 748V800H0Z" fill="url(#stripes)"/>
+   <path d="M0 717Q380 772 800 744" stroke="#fff" stroke-width="8" fill="none"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+ <g opacity=".27" fill="white"><path d="M800 716L0 400V244ZM800 716L40 0H264ZM800 716L554 0H640ZM800 716L950 0H1047ZM800 716L1320 0H1488ZM800 716L1600 244V400Z"/></g>
+ <use href="#side"/><use href="#side" transform="translate(1600 0) scale(-1 1)"/>
+ <path d="M0 761Q800 805 1600 761V900H0Z" fill="url(#grass)"/>
+ <path stroke="#f7ffbf" opacity=".83" stroke-width="8" fill="none" d="M0 766Q800 809 1600 766M-25 894L550 784M1625 894L1050 784"/>
+ <ellipse fill="none" stroke="#eeffe0" stroke-width="7" cx="800" cy="789" rx="284" ry="56" opacity=".76"/>
+ <path d="M0 864Q800 920 1600 864V900H0Z" fill="#ff876f" stroke="#fff8df" stroke-width="6"/>
+ <path d="M0 887Q800 943 1600 887" stroke="#fff6dd" stroke-width="4" fill="none"/>
+</svg>

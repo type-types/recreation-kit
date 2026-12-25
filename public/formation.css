@@ -1,0 +1,78 @@
+.name-dialog,.transfer{font-family:'Apple SD Gothic Neo',system-ui,sans-serif}
+.name-dialog{box-sizing:border-box;border:none;background:#fff;color:#17181b;width:min(500px,94vw);max-width:94vw;max-height:92svh;overflow:auto;font-size:18px;letter-spacing:-.025em;border-radius:15px;padding:clamp(19px,3vw,32px);box-shadow:0 25px 120px #0003}
+.name-dialog::backdrop{background:#0c0d11a8;backdrop-filter:blur(7px)}
+.name-dialog h2{margin:0;font-weight:760;font-size:1.55em}
+.name-dialog p,.name-dialog small{font-size:15px;line-height:1.55;color:#53575e;word-break:keep-all}
+.name-dialog p{margin:.4em 0 1.45em}
+.name-dialog label{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:4px 18px;margin-top:12px;font-weight:680}
+.name-dialog input{box-sizing:border-box;border:1px solid #bebec4;min-width:0;border-radius:6px;background:#fafafc;line-height:1.3;padding:11px 12px;color:#111113;width:100%}
+.name-dialog input:focus{border-color:#a6192e;outline:2px solid #a6192e30}
+.name-dialog small{grid-column:2;overflow-wrap:anywhere;font-weight:500}
+.name-dialog [role=alert]{color:#a6192e;min-height:28px;margin:10px 0 8px;font-size:15px;font-weight:600}
+.name-dialog footer{display:flex;justify-content:flex-end;gap:10px}
+.name-dialog button{font-weight:650;padding:12px 20px;border-radius:7px;background:#eeeef0;color:#343438}
+.name-dialog [type=submit]{background:#a6192e;color:white}
+.name-dialog button:disabled{opacity:.6}
+.packets{width:100%;height:100%;display:block;font-family:'Apple SD Gothic Neo',sans-serif;overflow:visible;letter-spacing:-.03em}
+.packets .technical{font-family:'SF Mono',Menlo,monospace}
+.incoming .source{animation:select-source .1s linear var(--lag) backwards}
+@keyframes select-source{from{fill:#70737c}}
+.incoming .wire{stroke-dasharray:1;animation:transfer .88s linear var(--lag) backwards}
+.incoming .land,.land.incoming{animation:arrive .24s ease-out calc(var(--lag) + .84s) backwards}
+.incoming .flash{filter:drop-shadow(0 0 8px var(--line))}
+@keyframes transfer{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes arrive{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.transfer{background:#131519;color:white;position:fixed;inset:0;z-index:7;padding:4vh 6vw;display:flex;align-items:center;flex-direction:column;justify-content:space-between;gap:3vh;overflow-y:auto}
+.transfer>div{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;font-weight:600}
+.transfer img{width:clamp(62px,6vw,110px)}
+.transfer .packets{flex:1;min-height:0}
+.transfer h2{font-size:clamp(26px,3.2vw,60px);letter-spacing:-.04em;margin:0}
+.transfer p{margin:0;font-size:clamp(15px,1.5vw,30px);color:#cecfd3}
+.transfer button{font-weight:600;font-size:17px;border:1px solid #777c87;border-radius:6px;padding:10px 16px}
+.transfer .meter{position:absolute;left:0;top:0;width:100%;height:6px;background:#d52d47;transform-origin:left;animation:load-bar var(--duration) linear both}
+@keyframes load-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:680px){.transfer{padding:4vh 4vw}.transfer>div{gap:10px}.transfer h2{font-size:22px}.transfer button{padding:9px 11px;font-size:15px}}
+.result h3[data-team-name]{margin:0;background:var(--tint);color:#152142;border-bottom:2px solid #152142;font:750 clamp(20px,min(2.25vw,4vh),40px)/1.2 system-ui,sans-serif;padding:.4em .24em;text-align:center;overflow-wrap:anywhere}
+.result h3[data-team-name].long{font-size:clamp(16px,1.5vw,30px)}
+.leader strong{min-width:0;text-align:center}
+.leader strong small[data-team-name]{display:block;overflow:hidden;color:white;font:700 clamp(12px,1.1vw,19px)/1.5 system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis;-webkit-text-stroke:0;text-shadow:0 1px 3px #0007}
+.leader label{flex-shrink:0;min-width:44%}
+#drawn:has(h3:not([hidden])) .result>h3{min-height:clamp(46px,min(4.6vw,8vh),80px);display:flex;align-items:center;justify-content:center}
+@media(min-width:801px) and (max-height:820px){
+ #app .shell:has(#drawn){gap:2.8vh;padding:1vh 0 2vh}
+ #drawn .scoretop .mascot{height:11vh}
+ #drawn .members{padding:.38em .75em}
+ #drawn .member{font-size:clamp(21px,min(2.2vw,4.15vh),33px)}
+ #drawn .member.len6{font-size:clamp(16px,1.6vw,24px)}
+}
+@media(prefers-reduced-motion:reduce){#drawn .member,.arrived{animation:none}}
+
+/* 네 칸씩 다섯 줄에 이름과 삭제 버튼을 함께 표시합니다. */
+#slots .slot{container-type:inline-size}
+#slots .player{min-width:0}
+@media(min-width:801px){
+ #slots{gap:clamp(5px,1vh,13px)}
+ #slots .slot{gap:.1em;padding-inline:.22em .1em}
+ #slots .slot .face,#slots .slot>.ico{width:1.05em;height:1.05em}
+ #slots .slot .player{font-size:min(1.08em,19cqw)}
+ #slots .slot .player.len4{font-size:min(.96em,15cqw)}
+ #slots .slot .player:is(.len5,.len6){font-size:min(.77em,12.4cqw)}
+ #slots .slot:has(.len6) .face{display:none}
+ #drawn.many .result .members{padding:.4em .8em .6em}
+ #drawn.many .result .member{font-size:clamp(18px,min(2vw,3.3vh),38px);padding:.29em 0;gap:.3em}
+ #drawn.many.count2 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7em}
+ #drawn.many.count2 .member:nth-child(2){border-top:0}
+ #drawn.many.count4 .member{font-size:min(1.65vw,3.1vh)}
+ #drawn.many .result .member.len6{font-size:min(1.24vw,2.2vh)}
+}
+@media(max-width:800px){
+ #slots .slot.empty:nth-child(n+13){display:none}
+ #drawn .member span{min-width:0}
+}
+@media(min-width:801px){
+ #leaders:has(#leader3){gap:.9vh}
+ #leaders:has(#leader3) select{padding-block:.31em}
+ #leaders:has(#leader3) strong{font-size:min(1.88vw,3vh)}
+ #leaders:has(#leader3) small[data-team-name]{line-height:1.18}
+ #drawn.many.count3 .member{padding-block:.2em;font-size:min(1.9vw,3.02vh)}
+}

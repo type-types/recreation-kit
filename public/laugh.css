@@ -1,0 +1,93 @@
+.shell.laugh {
+  --highlight: var(--accent, #c31d49);
+  width: min(84vw, 149svh, 1560px);
+  text-align: center;
+  gap: clamp(18px, 4svh, 56px);
+  padding-block: 2svh 5svh;
+}
+.laugh.shell > .banner {font-size: clamp(24px, min(7.9vw, 7.7svh), 96px)}
+.laugh .laugh-card {
+  width: 100%;
+  min-height: clamp(245px, 48svh, 640px);
+  padding: clamp(16px, 3svh, 48px) 4%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.5svh, 34px);
+  word-break: keep-all;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.laugh-number {
+  font-size: clamp(18px, 3.35vmin, 40px);
+  color: var(--highlight);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: .85em;
+}
+.laugh-number::before, .laugh-number::after {
+  content: '';
+  flex: 1;
+  border-block-start: 2px solid var(--rule, #cdd9ef);
+}
+.laugh-content {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: clamp(12px, 3svh, 42px);
+  line-height: 1.32;
+  letter-spacing: -.04em;
+}
+.laugh-content p {margin: 0}
+.laugh-question {font-size: clamp(24px, min(4.65vw, 7.1svh), 90px)}
+.laugh-long .laugh-question {font-size: clamp(18px, min(3.1vw, 4.72svh), 60px)}
+#laugh-answer {
+  font-size: clamp(26px, min(5.8vw, 8svh), 102px);
+  color: var(--highlight);
+  line-height: 1.13;
+  animation: laugh-reveal .45s cubic-bezier(.2, .92, .3, 1.12) both;
+}
+@keyframes laugh-reveal {
+  from {opacity: 0; transform: translateY(.25em) scale(.72)}
+  70% {opacity: 1; transform: scale(1.045)}
+  to {transform: none}
+}
+.laugh-controls {
+  width: min(100%, 28em);
+  font-size: clamp(16px, 3vmin, 34px);
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: clamp(7px, 1em, 2vw);
+}
+.laugh-controls .btn {
+  font-size: inherit;
+  padding: .58em .22em;
+  min-height: 48px;
+  white-space: nowrap;
+}
+.laugh-controls .btn:disabled {opacity: .58}
+.styled .laugh-content, .styled .laugh-number {font-weight: 730}
+.styled .laugh-content {letter-spacing: -.047em}
+.festive .laugh.shell > .banner {font-size: clamp(28px, min(10vw, 8svh), 98px)}
+@media (min-width: 801px) {
+  .festive body[data-mode=laugh] {--doll: min(12.5vw, 22svh)}
+  .festive .shell.laugh {width: min(77vw, 143svh, 1480px)}
+}
+@media (max-width: 800px) {
+  .shell.laugh {width: 94vw; justify-content: center; gap: 2.8svh}
+  .laugh-question {font-size: clamp(23px, min(7vw, 6svh), 44px)}
+  .laugh-long .laugh-question {font-size: clamp(18px, min(5.2vw, 4svh), 32px)}
+  #laugh-answer {font-size: clamp(26px, min(8.6vw, 7svh), 58px)}
+  .festive .shell.laugh {padding-bottom: calc(1.34 * var(--doll) + 6px)}
+}
+@media (max-width: 420px) {
+  .laugh-controls .btn {gap: .12em; font-size: 15px}
+  .laugh-controls .ico {width: 1em}
+}
+@media (max-height: 490px) {
+  .shell.laugh, .festive .shell.laugh {gap: 12px; padding-block: 4px 12px}
+  .laugh.shell > .banner, .festive .laugh.shell > .banner {font-size: 25px}
+  .laugh .laugh-card {min-height: 45svh; padding-block: 8px; gap: 5px}
+  .laugh-number {font-size: 16px}
+  .laugh-content {gap: 6px}
+}

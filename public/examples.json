@@ -1,0 +1,720 @@
+{
+  "eyes": [
+    {
+      "title": "유재석",
+      "artist": "F28STAR (yongguni K, © KOREA)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoo_Jae_Suk_going_to_work_at_Happy_Together_on_August_19,_2017_(2).jpg",
+      "parts": [
+        {
+          "x": 0.363454,
+          "y": 0.261491,
+          "w": 0.285255,
+          "h": 0.040747
+        },
+        {
+          "x": 0.438001,
+          "y": 0.305283,
+          "w": 0.122915,
+          "h": 0.073436
+        },
+        {
+          "x": 0.408611,
+          "y": 0.378719,
+          "w": 0.185641,
+          "h": 0.069462
+        }
+      ],
+      "file": "/faces/01.jpg"
+    },
+    {
+      "title": "아이유",
+      "artist": "MCJOUN",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:240315_%EC%95%84%EC%9D%B4%EC%9C%A0_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_13.jpg",
+      "parts": [
+        {
+          "x": 0.331729,
+          "y": 0.257994,
+          "w": 0.253604,
+          "h": 0.050089
+        },
+        {
+          "x": 0.381679,
+          "y": 0.308083,
+          "w": 0.106033,
+          "h": 0.062248
+        },
+        {
+          "x": 0.353913,
+          "y": 0.37033,
+          "w": 0.160862,
+          "h": 0.048814
+        }
+      ],
+      "file": "/faces/02.jpg"
+    },
+    {
+      "title": "강호동",
+      "artist": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kang_Ho-Dong_(cropped).jpg",
+      "parts": [
+        {
+          "x": 0.385607,
+          "y": 0.41657,
+          "w": 0.449651,
+          "h": 0.070775
+        },
+        {
+          "x": 0.522449,
+          "y": 0.495453,
+          "w": 0.20551,
+          "h": 0.109087
+        },
+        {
+          "x": 0.419985,
+          "y": 0.60454,
+          "w": 0.33678,
+          "h": 0.143633
+        }
+      ],
+      "file": "/faces/03.jpg"
+    },
+    {
+      "title": "장원영",
+      "artist": "Btspurplegalaxy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Jang_Won-young_at_Music_Bank_attending_a_fan_meet_on_September_16,_2022.jpg",
+      "parts": [
+        {
+          "x": 0.414068,
+          "y": 0.201673,
+          "w": 0.20697,
+          "h": 0.032162
+        },
+        {
+          "x": 0.472619,
+          "y": 0.236727,
+          "w": 0.090507,
+          "h": 0.048258
+        },
+        {
+          "x": 0.440912,
+          "y": 0.284985,
+          "w": 0.142707,
+          "h": 0.041442
+        }
+      ],
+      "file": "/faces/04.jpg"
+    },
+    {
+      "title": "손흥민",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-138.jpg",
+      "parts": [
+        {
+          "x": 0.423791,
+          "y": 0.161136,
+          "w": 0.067411,
+          "h": 0.021794
+        },
+        {
+          "x": 0.443501,
+          "y": 0.186652,
+          "w": 0.029612,
+          "h": 0.041703
+        },
+        {
+          "x": 0.436201,
+          "y": 0.228354,
+          "w": 0.04376,
+          "h": 0.040814
+        }
+      ],
+      "file": "/faces/05.jpg"
+    },
+    {
+      "title": "마동석",
+      "artist": "ItsNEWKorea",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:(%EB%B6%80%EC%82%B0%ED%96%89)_%EC%B9%B8_%EA%B5%AD%EC%A0%9C_%EC%98%81%ED%99%94%EC%A0%9C_%EC%B4%88%EC%B2%AD_%EB%B0%B0%EC%9A%B0_%EA%B0%90%EC%82%AC%EC%9D%B8%EC%82%AC_%EC%98%81%EC%83%81_%EB%A7%88%EB%8F%99%EC%84%9D.jpg",
+      "parts": [
+        {
+          "x": 0.41446,
+          "y": 0.319916,
+          "w": 0.198789,
+          "h": 0.069913
+        },
+        {
+          "x": 0.458865,
+          "y": 0.38983,
+          "w": 0.085226,
+          "h": 0.079824
+        },
+        {
+          "x": 0.432067,
+          "y": 0.469653,
+          "w": 0.129509,
+          "h": 0.062086
+        }
+      ],
+      "file": "/faces/06.jpg"
+    },
+    {
+      "title": "제니",
+      "artist": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Jennie_Kim_2023.jpg",
+      "parts": [
+        {
+          "x": 0.29397,
+          "y": 0.238443,
+          "w": 0.287749,
+          "h": 0.05253
+        },
+        {
+          "x": 0.363063,
+          "y": 0.290973,
+          "w": 0.120239,
+          "h": 0.066761
+        },
+        {
+          "x": 0.347466,
+          "y": 0.357734,
+          "w": 0.178397,
+          "h": 0.071051
+        }
+      ],
+      "file": "/faces/07.jpg"
+    },
+    {
+      "title": "이광수",
+      "artist": "yuan fan (yuannfann)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Kwang-soo.jpg",
+      "parts": [
+        {
+          "x": 0.412793,
+          "y": 0.206502,
+          "w": 0.232465,
+          "h": 0.044231
+        },
+        {
+          "x": 0.48726,
+          "y": 0.257092,
+          "w": 0.105729,
+          "h": 0.071579
+        },
+        {
+          "x": 0.444688,
+          "y": 0.328671,
+          "w": 0.169029,
+          "h": 0.082802
+        }
+      ],
+      "file": "/faces/08.jpg"
+    },
+    {
+      "title": "카리나",
+      "artist": "10Asia",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aespa_Karina_2024_MMA_2.jpg",
+      "parts": [
+        {
+          "x": 0.319679,
+          "y": 0.232248,
+          "w": 0.312996,
+          "h": 0.065739
+        },
+        {
+          "x": 0.42766,
+          "y": 0.298206,
+          "w": 0.134911,
+          "h": 0.074171
+        },
+        {
+          "x": 0.406463,
+          "y": 0.372378,
+          "w": 0.199918,
+          "h": 0.072204
+        }
+      ],
+      "file": "/faces/09.jpg"
+    },
+    {
+      "title": "싸이",
+      "artist": "Eva Rinaldi",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Psy_without_sunglasses.jpg",
+      "parts": [
+        {
+          "x": 0.498773,
+          "y": 0.266082,
+          "w": 0.245354,
+          "h": 0.05571
+        },
+        {
+          "x": 0.578681,
+          "y": 0.321792,
+          "w": 0.11098,
+          "h": 0.079696
+        },
+        {
+          "x": 0.534396,
+          "y": 0.401488,
+          "w": 0.179606,
+          "h": 0.092376
+        }
+      ],
+      "file": "/faces/10.jpg"
+    },
+    {
+      "title": "수지",
+      "artist": "Yoon Min-hoo / 보정 Lệ Xuân / 자르기 및 회전 Colonel Contatanozzi",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bae_Suzy,_2017_(cropped).jpg",
+      "parts": [
+        {
+          "x": 0.346358,
+          "y": 0.34567,
+          "w": 0.489841,
+          "h": 0.077213
+        },
+        {
+          "x": 0.520822,
+          "y": 0.424715,
+          "w": 0.21102,
+          "h": 0.128639
+        },
+        {
+          "x": 0.433477,
+          "y": 0.553355,
+          "w": 0.335226,
+          "h": 0.129117
+        }
+      ],
+      "file": "/faces/11.jpg"
+    },
+    {
+      "title": "박명수",
+      "artist": "ACROFAN",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Park_Myeong-su_from_Acrofan.jpg",
+      "parts": [
+        {
+          "x": 0.428363,
+          "y": 0.204114,
+          "w": 0.242541,
+          "h": 0.052926
+        },
+        {
+          "x": 0.485392,
+          "y": 0.25704,
+          "w": 0.105107,
+          "h": 0.059278
+        },
+        {
+          "x": 0.451103,
+          "y": 0.316318,
+          "w": 0.161236,
+          "h": 0.070517
+        }
+      ],
+      "file": "/faces/12.jpg"
+    },
+    {
+      "title": "페이커",
+      "artist": "LLA",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Faker_at_Worlds_2024.jpg",
+      "parts": [
+        {
+          "x": 0.346172,
+          "y": 0.235574,
+          "w": 0.215841,
+          "h": 0.036023
+        },
+        {
+          "x": 0.416461,
+          "y": 0.273832,
+          "w": 0.09117,
+          "h": 0.056458
+        },
+        {
+          "x": 0.391195,
+          "y": 0.33029,
+          "w": 0.136512,
+          "h": 0.043838
+        }
+      ],
+      "file": "/faces/13.jpg"
+    },
+    {
+      "title": "김연아",
+      "artist": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Yuna_Kim_2024.jpg",
+      "parts": [
+        {
+          "x": 0.347498,
+          "y": 0.249597,
+          "w": 0.295328,
+          "h": 0.053475
+        },
+        {
+          "x": 0.449595,
+          "y": 0.303073,
+          "w": 0.127447,
+          "h": 0.070708
+        },
+        {
+          "x": 0.410381,
+          "y": 0.373781,
+          "w": 0.203737,
+          "h": 0.061388
+        }
+      ],
+      "file": "/faces/14.jpg"
+    },
+    {
+      "title": "공유",
+      "artist": "KBS",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gong-yoo_in_2016.jpg",
+      "parts": [
+        {
+          "x": 0.220962,
+          "y": 0.350156,
+          "w": 0.417219,
+          "h": 0.092844
+        },
+        {
+          "x": 0.347181,
+          "y": 0.443001,
+          "w": 0.17857,
+          "h": 0.094244
+        },
+        {
+          "x": 0.325762,
+          "y": 0.537245,
+          "w": 0.285193,
+          "h": 0.09942
+        }
+      ],
+      "file": "/faces/15.jpg"
+    },
+    {
+      "title": "이효리",
+      "artist": "Marie Claire Korea",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Hyori_in_May_2025.png",
+      "parts": [
+        {
+          "x": 0.345194,
+          "y": 0.246868,
+          "w": 0.320738,
+          "h": 0.050147
+        },
+        {
+          "x": 0.432854,
+          "y": 0.307488,
+          "w": 0.134855,
+          "h": 0.079294
+        },
+        {
+          "x": 0.391057,
+          "y": 0.386782,
+          "w": 0.215886,
+          "h": 0.062554
+        }
+      ],
+      "file": "/faces/16.png"
+    },
+    {
+      "title": "지드래곤",
+      "artist": "LGEPR (원작), Teemeah (편집)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:G-Dragon.JPG",
+      "parts": [
+        {
+          "x": 0.328789,
+          "y": 0.503326,
+          "w": 0.538903,
+          "h": 0.08792
+        },
+        {
+          "x": 0.502004,
+          "y": 0.597731,
+          "w": 0.231141,
+          "h": 0.127027
+        },
+        {
+          "x": 0.40893,
+          "y": 0.724758,
+          "w": 0.383866,
+          "h": 0.102922
+        }
+      ],
+      "file": "/faces/17.jpg"
+    },
+    {
+      "title": "이정재",
+      "artist": "K-POPIT 케이팝잇 / 자르기 Goszei",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:240305_Lee_Jung-jae_(cropped).jpg",
+      "parts": [
+        {
+          "x": 0.388251,
+          "y": 0.283041,
+          "w": 0.283149,
+          "h": 0.052976
+        },
+        {
+          "x": 0.46769,
+          "y": 0.34123,
+          "w": 0.12392,
+          "h": 0.07613
+        },
+        {
+          "x": 0.421275,
+          "y": 0.41736,
+          "w": 0.206302,
+          "h": 0.057155
+        }
+      ],
+      "file": "/faces/18.jpg"
+    },
+    {
+      "title": "차은우",
+      "artist": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:230407_Cha_Eun-woo_(%EC%B0%A8%EC%9D%80%EC%9A%B0).jpg",
+      "parts": [
+        {
+          "x": 0.394151,
+          "y": 0.276696,
+          "w": 0.214767,
+          "h": 0.059332
+        },
+        {
+          "x": 0.47165,
+          "y": 0.336028,
+          "w": 0.089985,
+          "h": 0.067234
+        },
+        {
+          "x": 0.455619,
+          "y": 0.403262,
+          "w": 0.136683,
+          "h": 0.056827
+        }
+      ],
+      "file": "/faces/19.jpg"
+    },
+    {
+      "title": "침착맨",
+      "artist": "SBS Radio 에라오",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%EB%B0%B0%EC%84%B1%EC%9E%AC%EC%9D%98_%ED%85%90_%EC%B6%9C%EC%97%B0_%EC%B9%A8%EC%B0%A9%EB%A7%A8.jpg",
+      "parts": [
+        {
+          "x": 0.400938,
+          "y": 0.323693,
+          "w": 0.306747,
+          "h": 0.079286
+        },
+        {
+          "x": 0.529239,
+          "y": 0.407079,
+          "w": 0.136963,
+          "h": 0.077282
+        },
+        {
+          "x": 0.481456,
+          "y": 0.463,
+          "w": 0.216249,
+          "h": 0.09
+        }
+      ],
+      "file": "/faces/20.jpg"
+    }
+  ],
+  "music": [
+    {
+      "title": "강남스타일",
+      "artist": "싸이"
+    },
+    {
+      "title": "APT.",
+      "artist": "ROSÉ & Bruno Mars"
+    },
+    {
+      "title": "Hype Boy",
+      "artist": "NewJeans"
+    },
+    {
+      "title": "뱅뱅뱅",
+      "artist": "BIGBANG"
+    },
+    {
+      "title": "CHEER UP",
+      "artist": "TWICE"
+    },
+    {
+      "title": "Supernova",
+      "artist": "aespa"
+    },
+    {
+      "title": "아무노래",
+      "artist": "지코"
+    },
+    {
+      "title": "좋은 날",
+      "artist": "아이유"
+    },
+    {
+      "title": "Dynamite",
+      "artist": "BTS"
+    },
+    {
+      "title": "한 페이지가 될 수 있게",
+      "artist": "DAY6"
+    },
+    {
+      "title": "Gee",
+      "artist": "소녀시대"
+    },
+    {
+      "title": "뚜두뚜두",
+      "artist": "BLACKPINK"
+    },
+    {
+      "title": "Drowning",
+      "artist": "WOODZ"
+    },
+    {
+      "title": "LOVE DIVE",
+      "artist": "IVE"
+    },
+    {
+      "title": "신호등",
+      "artist": "이무진"
+    },
+    {
+      "title": "사건의 지평선",
+      "artist": "윤하"
+    },
+    {
+      "title": "Golden",
+      "artist": "HUNTR/X"
+    },
+    {
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey"
+    }
+  ],
+  "movie": [
+    {
+      "title": "해리포터와 마법사의 돌",
+      "year": 2001
+    },
+    {
+      "title": "아바타: 불과 재",
+      "year": 2025
+    },
+    {
+      "title": "나 홀로 집에",
+      "year": 1990
+    },
+    {
+      "title": "극한직업",
+      "year": 2019
+    },
+    {
+      "title": "타이타닉",
+      "year": 1997
+    },
+    {
+      "title": "범죄도시4",
+      "year": 2024
+    },
+    {
+      "title": "명량",
+      "year": 2014
+    },
+    {
+      "title": "인터스텔라",
+      "year": 2014
+    },
+    {
+      "title": "라라랜드",
+      "year": 2016
+    },
+    {
+      "title": "베테랑",
+      "year": 2015
+    },
+    {
+      "title": "기생충",
+      "year": 2019
+    },
+    {
+      "title": "쥬라기 공원",
+      "year": 1993
+    },
+    {
+      "title": "부산행",
+      "year": 2016
+    },
+    {
+      "title": "서울의 봄",
+      "year": 2023
+    },
+    {
+      "title": "써니",
+      "year": 2011
+    },
+    {
+      "title": "인셉션",
+      "year": 2010
+    },
+    {
+      "title": "탑건: 매버릭",
+      "year": 2022
+    },
+    {
+      "title": "어바웃 타임",
+      "year": 2013
+    },
+    {
+      "title": "에브리씽 에브리웨어 올 앳 원스",
+      "year": 2022
+    },
+    {
+      "title": "보헤미안 랩소디",
+      "year": 2018
+    }
+  ]
+}

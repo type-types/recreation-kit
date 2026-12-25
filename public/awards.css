@@ -1,0 +1,117 @@
+body[data-mode="awards"]{background:#102341}
+body[data-mode="awards"] #scenery{visibility:hidden}
+body[data-mode="awards"]:has(#ceremony:not(.complete)) :is(#bar,#volume,#toast){display:none}
+body[data-mode="awards"]:before{display:none}
+#award-curtain{position:fixed;inset:0;margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:black;outline:0}
+#award-curtain::backdrop{background:transparent;backdrop-filter:none}
+#ceremony:not(.complete){min-height:100svh;user-select:none;touch-action:manipulation;cursor:none}
+#ceremony:focus{outline:none}
+#ceremony{
+ position:relative;isolation:isolate;color:#fffcf1;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:clamp(12px,3vh,36px);min-height:calc(100svh - var(--bar));
+ padding:2vh 5vw 4vh;text-align:center;letter-spacing:-.035em;
+ font:620 clamp(18px,2.6vmin,36px)/1.25 var(--app-font);word-break:keep-all;overflow-wrap:anywhere
+}
+#winter-scene,#ceremony:before{position:fixed;inset:0;z-index:-2;pointer-events:none}
+#winter-scene{background:radial-gradient(ellipse at 50% 70%,#325784,#091630)}
+#ceremony:before{content:"";z-index:-1;transition:background .5s}
+#ceremony.opening:before{background:linear-gradient(#06153020,#07183424 22%,#05163588 70%,#0619351a)}
+#ceremony.complete:before{background:linear-gradient(#1a142025,#2a0f033d)}
+#ceremony.flying #winter-scene:empty{animation:glow-in 1.7s both}
+#ceremony.unwrapped #winter-scene:empty,#ceremony.complete #winter-scene:empty{
+ background:radial-gradient(ellipse at 50% 44%,#fffadf,#ffd26c 28%,#a25219 89%)
+}
+@keyframes glow-in{to{background:#fff4cf}}
+#award-intro{text-shadow:0 4px 30px #04102b,0 4px 8px #0006;padding:0 0 1.6vh}
+#award-intro h1{margin:.24em 0 0;letter-spacing:-.07em;font-size:clamp(42px,9.6vmin,126px);font-weight:840}
+.prize-caption{font-size:clamp(13px,1.85vmin,25px);font-weight:760;letter-spacing:.19em}
+#award-intro .prize-caption{color:#ffe3a4}
+#ceremony button{cursor:pointer;min-height:46px;font:inherit;font-weight:740;letter-spacing:-.035em;border-radius:2em}
+#ceremony button:focus-visible{outline-color:#64c9ff;outline-offset:6px}
+#ceremony .award-btn{
+ display:inline-flex;align-items:center;gap:.8em;justify-content:center;padding:.78em 1.65em;
+ border:1px solid #fff1bb;background:linear-gradient(120deg,#fff3b5,#ffca61);color:#472803;
+ box-shadow:0 5px 0 #b27626,0 10px 40px #1f0b053b
+}
+#ceremony .award-btn:after{content:"";width:.43em;height:.43em;border-right:.11em solid currentColor;border-top:.11em solid currentColor;transform:rotate(45deg)}
+#ceremony .award-btn:hover{filter:brightness(1.08)}
+#ceremony .award-btn:disabled{opacity:.6;cursor:default}
+#prize-layer{display:grid;place-items:center;width:100%}
+#prize-result{perspective:1200px;max-width:100%}
+#ceremony.crescendo:before{background:#0b142c;animation:night-fall .65s both}
+#ceremony.crescendo #prize-result{animation:fold-card .58s cubic-bezier(.5,0,.7,.3) both}
+#finale-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(160px,42vmin,480px);isolation:isolate}
+#finale-mark svg{width:100%;display:block;filter:drop-shadow(0 2px 12px #ffb32d4d);animation:gold-seal 3s both}
+#finale-mark:before,#finale-mark:after{content:"";position:absolute;inset:-72%;z-index:-1;border-radius:50%}
+#finale-mark:before{background:radial-gradient(#ffc36470,#f99d3526 35%,transparent 66%);animation:gold-aura 3s both}
+#finale-mark:after{
+ background:repeating-conic-gradient(#ffc96833 0deg,transparent 1.5deg 6deg,#ffe7a91f 8deg,transparent 8.5deg 12deg);
+ mask-image:radial-gradient(transparent 27%,#000 35%,transparent 63%);animation:gold-rays 3s both
+}
+#ceremony.revealed #award-total{animation:rank-impact .52s cubic-bezier(.15,.82,.25,1.1) both}
+#ceremony.revealed:before{animation:rank-burst .75s ease-out}
+@keyframes night-fall{from{opacity:0}to{opacity:.965}}
+@keyframes fold-card{to{opacity:0;transform:scale(.72) translateY(6vh)}}
+@keyframes gold-seal{
+ 0%,16%{opacity:0;transform:scale(.68)}42%{opacity:1}86%{transform:scale(1.06);opacity:1}
+ 100%{transform:scale(.84);opacity:.65}
+}
+@keyframes gold-aura{0%,25%{opacity:0}86%{opacity:1;transform:scale(1.22)}100%{opacity:.2;transform:scale(.84)}}
+@keyframes gold-rays{0%,26%{opacity:0;transform:rotate(-20deg) scale(.74)}88%{opacity:1}100%{transform:rotate(8deg) scale(1.18);opacity:0}}
+@keyframes rank-impact{from{transform:scale(1.085)}64%{transform:scale(.988)}to{transform:none}}
+@keyframes rank-burst{from{background-color:#fff1ba}to{background-color:transparent}}
+.prize-card,#award-total{
+ --metal:#ffe8a6;--shade:#ba7724;
+ background:radial-gradient(ellipse at top,#2b4264,#101e38 78%);color:#fff9e5;
+ border:3px solid var(--metal);box-shadow:0 17px 50px #481c055e,inset 0 0 0 6px #12213a,inset 0 0 0 7px var(--shade);
+ padding:clamp(20px,4.1vh,56px) clamp(22px,5vw,72px);border-radius:clamp(26px,4.6vmin,54px);
+ animation:prize-rise .78s cubic-bezier(.2,.74,.19,1.1) both
+}
+#ceremony[data-rank="2"] .prize-card{--metal:#e6f3ff;--shade:#8aacc8}
+#ceremony:is([data-rank="3"],[data-rank="4"]) .prize-card{--metal:#ffd4aa;--shade:#bd8056}
+.prize-card{
+ width:min(86vw,74vh,790px);position:relative;overflow:hidden;display:flex;flex-direction:column;
+ align-items:center;gap:clamp(9px,1.65vh,26px);isolation:isolate
+}
+.prize-card:after{
+ content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 37%,#fff4 50%,transparent 63%);
+ transform:translateX(-100%);animation:prize-shine 1s .38s ease-out forwards;pointer-events:none
+}
+.prize-medal{display:flex;align-items:center;gap:.24em;color:var(--metal);font-size:clamp(44px,9.7vmin,114px);letter-spacing:-.055em;line-height:1.06}
+.prize-medal strong{font-weight:850}
+.prize-medal .ico{width:.81em;height:.81em;stroke-width:1.5}
+.prize-card .prize-caption{color:var(--metal);opacity:.86}
+.prize-card h1{margin:0;font-weight:760;line-height:1.09;letter-spacing:-.045em;font-size:clamp(26px,5.8vmin,76px);text-wrap:balance}
+.prize-score{font-size:clamp(21px,3.8vmin,56px);font-weight:720;color:var(--metal)}
+.prize-image img{display:block;width:100%;height:100%;object-fit:contain}
+.prize-image{height:min(22vh,260px);width:100%;overflow:hidden;border-radius:14px;background:#0a1429}
+#award-total{width:min(92vw,92vh,1000px);padding:clamp(22px,4.4vh,66px) clamp(18px,4vw,52px)}
+#award-total h2{font-size:clamp(27px,5.4vmin,66px);margin:0 0 .5em;letter-spacing:-.05em}
+#ranking-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,1vh,14px)}
+#ranking-list li{
+ display:flex;align-items:center;gap:.7em;justify-content:space-between;font-size:clamp(18px,3.2vmin,44px);
+ background:#ffffff0e;border-radius:.6em;padding:.46em .76em;line-height:1.2
+}
+#ranking-list li[data-rank="1"]{background:linear-gradient(130deg,#ffe4a1,#ffce78);color:#3b2309}
+#ranking-list li bdi{flex:1;text-align:left}
+#ranking-list li strong,#ranking-list li b{flex:none}
+#winner-prize{margin:.85em 0 .35em;color:#ffe9b7;font-size:.97em}
+#lucky-zone{display:flex;align-items:center;gap:.5em;justify-content:space-between;border-top:1px solid #ffeab93d;padding-top:1em;margin-top:1em}
+#lucky-zone div{text-align:left}
+#lucky-zone p{font-size:.8em;color:#dae3ef;margin:.2em 0 0}
+#ceremony #lucky{margin:0;font-size:1em;color:#fff1a5}
+#ceremony #lucky:empty{display:none}
+#ceremony #draw{font-size:.82em;background:#fff1bf;color:#2e240c;flex:none;padding-inline:1.15em;box-shadow:0 4px #061128,0 9px 30px #2514032b;border-color:#273c58}
+@keyframes prize-rise{from{opacity:0;transform:translateY(12vh) rotateX(-22deg) scale(.58)}to{opacity:1;transform:none}}
+@keyframes prize-shine{to{transform:translateX(105%)}}
+@media(max-width:610px){
+ #award-intro h1{font-size:clamp(33px,9.7vw,50px)}
+ #lucky-zone{flex-wrap:wrap;gap:14px}
+ #ceremony #lucky{width:100%;order:3}
+ #ranking-list li{padding:.65em;gap:.4em;font-size:16px}
+ #winner-prize{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ceremony *,#ceremony:before,#ceremony :before,#ceremony :after{animation:none!important;transition:none}
+ #ceremony.crescendo #prize-result{visibility:hidden}
+}

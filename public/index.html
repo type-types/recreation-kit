@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#60caff">
+<meta name="robots" content="noindex,nofollow">
+<title>Recreation Kit | 팀 나누기</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/formation.css">
+<link rel="stylesheet" href="/board.css">
+<link rel="stylesheet" href="/race.css">
+<link rel="stylesheet" href="/quiz.css">
+<link rel="stylesheet" href="/themes.css">
+<link rel="stylesheet" href="/game-themes.css">
+<link rel="stylesheet" href="/score-themes.css">
+<link rel="stylesheet" href="/draw.css">
+<link rel="stylesheet" href="/naming.css">
+<link rel="stylesheet" href="/join.css">
+<link rel="stylesheet" href="/laugh.css">
+<link rel="stylesheet" href="/controls.css">
+<link rel="stylesheet" href="/awards.css">
+<script defer src="/qr.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="scenery" aria-hidden="true"></div>
+<header id="bar">
+  <button type="button" class="brand" data-go="team" aria-label="팀 나누기로 이동"><img src="/logo.svg" alt="Recreation Kit"><span>Recreation Kit</span></button>
+  <nav aria-label="진행 메뉴">
+    <button type="button" id="awards-link" aria-haspopup="dialog" hidden></button>
+    <button type="button" id="bgm" class="circle" aria-controls="volume" aria-expanded="false" aria-haspopup="dialog"></button>
+    <button type="button" id="sound" class="circle" aria-controls="volume" aria-expanded="false" aria-haspopup="dialog"></button>
+    <button type="button" id="full" class="circle" title="전체 화면"></button>
+    <button type="button" id="settings" title="테마 설정" aria-label="테마 설정"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 10 2h4l1 3 2 1 3-.4 2 3.5-2 2.3v2L22 16l-2 3.2-3-.7-2 1L14 22h-4l-1-2.5-2-1-3 .7L2 16l2-2.6v-2L2 9l2-3.5L7 6Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>설정</span></button>
+    <button type="button" id="score-link" aria-controls="score-view" aria-expanded="false">점수 현황</button>
+    <button type="button" id="games" class="circle" aria-label="게임 선택" title="게임 선택" aria-haspopup="dialog" aria-controls="menu"></button>
+  </nav>
+</header>
+<div id="volume" role="dialog" aria-labelledby="volume-title" hidden></div>
+<main id="app"></main>
+<main id="score-view" hidden></main>
+<dialog id="themes" aria-labelledby="chooser-title"></dialog>
+<dialog id="menu" class="panel" aria-labelledby="menu-heading"></dialog>
+<dialog id="popup" class="panel"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

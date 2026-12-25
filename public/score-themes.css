@@ -1,0 +1,266 @@
+/* 현황판과 채점 화면이 같은 팀 색과 숫자 체계를 사용합니다. */
+.styled :is(.scoreboard,.operator){
+  color:var(--fg);
+  font-family:var(--app-font);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.025em;
+}
+.styled :is(.team-label,.scorecard) .mascot{display:none}
+.styled :is(.board-row,.operator .scorecard){
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  box-shadow:none;
+}
+.styled :is(.board-row,.scorecard) .tally{color:var(--color);font-weight:600}
+.styled :is(.board-row .team-label,.scorecard .scoretop){
+  background:none;
+  border:0;
+  box-shadow:none;
+  color:var(--color);
+  text-shadow:none;
+  -webkit-text-stroke:0;
+  font-weight:680;
+}
+.styled .scorecard .scoretop span{
+  color:inherit;
+  font-weight:inherit;
+  text-shadow:none;
+  -webkit-text-stroke:0;
+}
+.styled :is(.team-label,.scorecard .scoretop) bdi{color:var(--fg);font-weight:720}
+.styled .board-row .team-label.named span,
+.styled .operator .scorecard .scoretop.named span{font-weight:660;letter-spacing:0}
+
+/* 순위, 팀명, 기록, 변동량과 합계를 각 행의 같은 위치에 둡니다. */
+.styled .scoreboard{width:min(91vw,155vh,1540px)}
+.styled .scoreboard .league{
+  background:none;
+  color:var(--fg);
+  font-weight:650;
+  padding:.16em .6em;
+  min-height:1.65em;
+  max-width:min(100%,88vw);
+}
+.styled .league .ico{color:var(--accent);fill:var(--accent)}
+.styled .board-row{
+  display:grid;
+  grid-template-columns:10% 24% minmax(0,1fr) minmax(13%,max-content) minmax(15%,max-content);
+  padding-right:2.5%;
+}
+.styled .board-row .position{
+  width:auto;
+  font-weight:680;
+  font-size:clamp(22px,2.1vw,40px);
+  color:var(--sub);
+}
+.styled .board-row .team-label{
+  width:auto;
+  height:68%;
+  border-left:1px solid var(--rule);
+  font-size:clamp(25px,min(3vw,4.9vh),54px);
+}
+.styled .board-row .team-label.named{gap:5px}
+.styled .board-row .tally{margin-inline:5%;height:53%}
+.styled .board-row .gain{font-size:clamp(18px,2.25vw,42px);font-weight:660;color:#84e7bb}
+.styled .board-row .gain.negative{color:#ff979a}
+.styled .board-row .gain.neutral{font-size:1em;color:var(--sub)}
+.styled .board-row .points{
+  align-items:baseline;
+  font-weight:550;
+  color:var(--sub);
+  font-size:clamp(17px,1.7vw,34px);
+}
+.styled .board-row .points b{font-weight:740;line-height:1.2;letter-spacing:-.05em;color:var(--fg)}
+.styled .board-row.winning{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+.styled .winning .position{
+  background:var(--accent);
+  color:#151414;
+  font-weight:790;
+  font-size:clamp(24px,2.48vw,43px);
+}
+.styled .winning .team-label{border-color:transparent}
+.styled .scoreboard .actions{margin-top:.6vh}
+.styled body[data-mode=scores] #toast{top:12px;bottom:auto}
+.styled .scoreboard :is(#reveal,#liveSwitch){padding:.55em 1em;height:clamp(52px,7.7vh,82px);line-height:1.08}
+.styled .scoreboard #reveal{font-size:clamp(19px,3vh,36px)}
+.styled .scoreboard #liveSwitch{font-size:clamp(18px,2.65vh,32px)}
+.styled #liveSwitch i{background:#667080}
+.styled #liveSwitch[aria-checked=true] i{background:var(--accent)}
+.styled #liveSwitch[aria-checked=true] i:before{background:#171819}
+.styled #reveal:has(+[aria-checked=true]){
+  background:var(--raised);
+  color:var(--accent);
+  border:1px solid var(--rule);
+  opacity:1;
+  box-shadow:none;
+}
+
+/* 각 팀의 가장 자주 쓰는 1점 버튼을 같은 색으로 강조합니다. */
+.styled .operator h1{font-weight:740;letter-spacing:-.045em}
+.styled .operator #online{
+  border:0;
+  background:var(--surface);
+  color:var(--sub);
+  font-weight:600;
+  padding:.44em .75em;
+}
+.styled #online.online:before{background:#72deb1}
+.styled .operator .scorecard{box-shadow:inset 4px 0 var(--color)}
+.styled .scorecard .scoretop{border-radius:0;padding:0 4px}
+.styled .scorecard strong{
+  color:var(--fg);
+  font-weight:735;
+  font-size:clamp(31px,3vw,48px);
+  letter-spacing:-.045em;
+}
+.styled .scorecard .add-points{padding-bottom:0}
+.styled .scorecard .add-points button{
+  font-weight:690;
+  color:var(--fg);
+  border:1px solid var(--rule);
+  border-radius:min(10px,var(--radius));
+  background:var(--raised);
+  box-shadow:none;
+  transition:filter .12s,transform .12s;
+}
+.styled .scorecard .add-points button[data-n="1"]{background:var(--color);color:#15171a;border:0}
+.styled .scorecard .add-points button[data-n="-1"]{background:none;color:var(--sub)}
+.styled .scorecard .add-points button:active:not(:disabled){transform:scale(.96);filter:brightness(1.25)}
+.styled .operator .ref-panel{padding:.7em 1em;border-color:var(--rule);box-shadow:none}
+.styled .operator #pending{color:var(--sub);font-size:.9em;font-weight:520}
+.styled #pending bdi{color:var(--fg);font-weight:650}
+.styled .operator #undo{
+  height:auto;
+  min-height:44px;
+  font-size:.92em;
+  padding:.55em .85em;
+  color:var(--fg);
+  background:var(--raised);
+  border:1px solid var(--rule);
+}
+.styled .operator>.line:last-child{
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+}
+.styled .operator .plain{min-height:44px;color:var(--fg);font-weight:620}
+.styled .operator #resetScores{color:var(--sub)}
+@media(min-width:801px) and (max-width:1100px){
+  .styled body[data-mode=scores] #toast{left:40%}
+}
+@media(max-width:800px){
+  .styled body[data-mode=scores] #toast{
+    top:8px;
+    left:max(149px,40%);
+    max-width:42vw;
+    font-size:13px;
+    padding:.5em .65em;
+    border-radius:var(--radius);
+    text-wrap:balance;
+  }
+  .styled .operator{gap:clamp(9px,1.65svh,16px);padding-bottom:1svh}
+  .styled .operator #scorecards{gap:clamp(8px,1.4svh,15px)}
+  .styled .operator .scorecard{
+    grid-template-rows:minmax(46px,auto) auto;
+    box-shadow:none;
+    padding:0 10px 10px;
+  }
+  .styled .operator #scorecards:has(.named) .scorecard{grid-template-columns:46% minmax(0,1fr) 18%}
+  .styled .operator .scorecard .scoretop{
+    align-items:flex-start;
+    justify-content:center;
+    text-align:left;
+    padding:4px 0 4px 3px;
+    gap:2px;
+    flex-direction:column;
+  }
+  .styled .operator .scorecard .scoretop bdi{max-width:100%;line-height:1.08;font-size:clamp(13px,calc(98cqw / var(--letters)),20px)}
+  .styled .operator .scorecard .scoretop.named span{font-size:13px}
+  .styled .scorecard strong{text-align:right;font-size:clamp(25px,7vw,33px);transform-origin:right center}
+  .styled .scorecard .tally{margin:0 .3em;height:27px}
+  .styled .operator .scorecard .add-points{padding:3px 0 0;gap:7px}
+  .styled .operator .scorecard .add-points button{font-size:clamp(18px,5.2vw,23px);height:clamp(44px,6.15svh,58px)}
+  .styled .operator .ref-panel{padding:10px;gap:8px}
+  .styled .operator #pending{font-size:clamp(14px,3.75vw,17px)}
+  .styled .operator #undo{padding:.34em .55em;font-size:clamp(14px,4vw,17px)}
+  .styled .scoreboard{width:94vw}
+  .styled .board-row .team-label{font-size:23px;height:78%}
+  .styled .board-row .position{font-size:19px}
+  .styled .board-row.winning .position{font-size:21px}
+  .styled .board-row .points b{font-size:1.9em}
+  .styled .board-row .gain{font-size:17px}
+}
+@media(max-width:580px){
+  .styled .board-row{
+    grid-template-columns:13% 33% 1fr 23%;
+    padding:0;
+    grid-template-rows:56% 44%;
+  }
+  .styled .board-row .position{font-size:clamp(14px,4.4vw,19px)}
+  .styled .board-row.winning .position{font-size:clamp(16px,5vw,21px)}
+  .styled .board-row .team-label{font-size:20px}
+  .styled .board-row .team-label.named{gap:3px}
+  .styled .board-row .team-label bdi{font-size:clamp(14px,calc(95cqw / var(--letters)),19px)}
+  .styled .board-row .points,.styled .board-row .gain{font-size:clamp(14px,3.9vw,18px)}
+  .styled .board-row .gain{font-weight:690;padding-left:.3em}
+  .styled .board-row .points b{font-size:1.6em}
+  .styled .board-row .tally{width:90%;height:80%;margin:0 auto;justify-content:center}
+  .styled .scoreboard .actions{width:100%;gap:8px}
+  .styled .scoreboard :is(#reveal,#liveSwitch){font-size:clamp(14px,4vw,18px);height:48px;padding:0 .67em;gap:.5em}
+}
+@media(max-height:720px) and (min-width:801px){
+  .styled .scoreboard{gap:1.7vh;padding-block:1vh}
+  .styled .scoreboard .league{font-size:clamp(18px,3.2vh,23px)}
+  .styled .operator{gap:1.5vh;padding-block:1vh}
+  .styled .operator #scorecards{gap:1.25vh}
+  .styled .operator .scorecard{min-height:78px}
+}
+
+/* 눈밭과 장식 위에서 글자와 점수 표시가 선명하게 보이도록 합니다. */
+html[data-theme=winter] :is(.scoreboard,.operator){
+  --evergreen:#076042;
+  --snow-shadow:0 3px 0 #8bb8b344,0 9px 21px #14475212;
+}
+html[data-theme=winter] :is(.scoreboard .league,.operator>.line:last-child){
+  color:var(--fg);
+  background:var(--surface);
+  border:1px solid var(--rule);
+}
+html[data-theme=winter] .scoreboard .league{padding:.28em .9em}
+html[data-theme=winter] .board-row{box-shadow:var(--snow-shadow)}
+html[data-theme=winter] .board-row.winning{
+  background:#fff8e3;
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 2px #f2d593,var(--snow-shadow);
+}
+html[data-theme=winter] .winning .position,
+html[data-theme=winter] .scorecard .add-points button[data-n="1"]{color:var(--cta-ink)}
+html[data-theme=winter] .board-row .gain:not(.neutral):not(.negative){color:var(--evergreen)}
+html[data-theme=winter] .board-row .gain.negative{color:var(--accent)}
+html[data-theme=winter] #liveSwitch[aria-checked=true] i,
+html[data-theme=winter] #online.online:before{background:var(--evergreen)}
+html[data-theme=winter] #liveSwitch[aria-checked=true] i:before{background:white}
+html[data-theme=winter] #reveal:has(+[aria-checked=true]){color:var(--evergreen)}
+html[data-theme=winter] .operator>.line:last-child{border-radius:var(--radius);padding:0 .6em}
+html[data-theme=winter] .operator h1{text-shadow:0 1px 0 #fff,0 0 8px #fff}
+html[data-theme=winter] .operator .add-points button:active:not(:disabled){filter:brightness(.92)}
+@media(min-width:801px){
+  html[data-theme=winter] .scoreboard{width:min(77vw,145vh,1520px)}
+  html[data-theme=winter] body[data-mode=admin]{--doll:min(11vw,20vh)}
+  html[data-theme=winter] .operator{width:min(77vw,1030px)}
+}
+@media(max-width:800px){
+  html[data-theme=winter] .scoreboard{gap:12px}
+  html[data-theme=winter] #podium:has(#row3) .board-row{height:clamp(70px,10svh,105px)}
+  html[data-theme=winter] body[data-mode=scores] #toast{left:max(156px,43vw);max-width:max(126px,36vw)}
+}
+
+.styled #quiz-info{box-shadow:none}
+.styled #quiz-info .line{font-weight:620}
+.styled #quiz-answer{font-weight:740}
+.styled #quiz-detail{font-weight:530}

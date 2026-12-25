@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#94d9f4"/><stop offset=".37" stop-color="#d2f1ff"/><stop offset=".7" stop-color="#fff8e1"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#def5ff"/>
+    </linearGradient>
+    <pattern id="dust" width="170" height="235" patternUnits="userSpaceOnUse" fill="#fff">
+      <circle cx="23" cy="21" r="3"/><circle cx="90" cy="68" r="2"/><circle cx="33" cy="177" r="4"/>
+      <circle cx="121" cy="162" r="2"/><circle cx="87" cy="203" r="3"/><circle cx="156" cy="93" r="3"/>
+      <path d="M68 105q0 11 10 12-10 1-10 12-1-11-10-12 9-1 10-12Z"/>
+    </pattern>
+    <g id="tree">
+      <rect x="-6" y="-60" width="12" height="60" fill="#715345"/>
+      <path d="M0-171-53-21Q0-3 53-21Z" fill="#27847c"/>
+      <path d="M0-171-43-62Q0-40 43-62Z" fill="#4fa69b"/>
+      <path d="M0-171-30-99Q0-85 30-99Z" fill="#7bc5b7"/>
+      <path d="M-46-45-54-23Q0-4 54-23L43-49Q0-26-46-45ZM-36-82-44-62Q0-42 44-62L37-82Q0-63-36-82ZM-29-100 0-174 30-100Q0-85-29-100Z" fill="#f4fdff"/>
+    </g>
+    <g id="house">
+      <path d="M-44 0v-80l44-40 44 40V0Z" fill="currentColor"/>
+      <rect x="19" y="-124" width="15" height="40" rx="3" fill="#734e4c"/>
+      <path d="M-53-74 0-124 53-74" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cy="-74" r="9" fill="#ffe7a1" stroke="#fff" stroke-width="3"/>
+      <path d="M-11 0v-30a11 11 0 0 1 22 0V0" fill="#433a52"/>
+      <path d="M-35-44h15v20h-15Zm55 0h15v20H20Z" fill="#ffdf75" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g id="village">
+      <use href="#tree" transform="translate(10 535) scale(1.25)"/>
+      <use href="#house" transform="translate(101 545)" color="#e76462"/>
+      <use href="#house" transform="translate(201 551) scale(.78)" color="#4d97b6"/>
+      <use href="#tree" transform="translate(145 552) scale(.64)"/>
+      <use href="#tree" transform="translate(278 556) scale(.94)"/>
+      <use href="#tree" transform="translate(319 572) scale(.69)"/>
+      <use href="#house" transform="translate(376 581) scale(.85)" color="#dfaa5a"/>
+      <use href="#tree" transform="translate(426 584) scale(.65)"/>
+      <use href="#tree" transform="translate(488 602) scale(.9)"/>
+    </g>
+    <g id="lights">
+      <path d="M-25 86Q175 253 468-9" fill="none" stroke="#386f75" stroke-width="4"/>
+      <g stroke="#386f75" stroke-width="5">
+        <path d="M29 122v20M97 146v22M168 150v21M238 135v21M304 108v21M364 72v21M421 31v19"/>
+      </g>
+      <g stroke="white" stroke-width="3">
+        <circle cx="29" cy="150" r="11" fill="#e44050"/><circle cx="97" cy="176" r="11" fill="#ffcf44"/>
+        <circle cx="168" cy="180" r="11" fill="#0b947c"/><circle cx="238" cy="165" r="11" fill="#ed4954"/>
+        <circle cx="304" cy="138" r="11" fill="#ffcf44"/><circle cx="364" cy="102" r="11" fill="#098f77"/>
+        <circle cx="421" cy="59" r="11" fill="#e44050"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v810H0z"/>
+  <path fill="url(#dust)" opacity=".77" d="M0 0h1440v560H0z"/>
+  <path fill="#c1e3ed" d="M0 423Q140 265 270 386T530 420T795 443T1160 394T1440 402V700H0Z"/>
+  <path fill="#9fd0de" d="M0 466Q188 381 360 476T704 514T1032 464T1440 449V710H0Z"/>
+  <use href="#village"/><use href="#village" transform="translate(1440) scale(-1 1)"/>
+  <path fill="url(#snow)" d="M0 528C267 523 423 607 747 592S1276 487 1440 530V810H0Z"/>
+  <path fill="#c1e3ef" opacity=".73" d="M0 653Q342 695 652 656T1440 640V810H0Z"/>
+  <path fill="url(#snow)" d="M0 624Q260 672 600 655T1440 631V810H0Z"/>
+  <path fill="#fff" opacity=".75" d="M0 720q145 67 460 34t620 3 360-43v96H0Z"/>
+  <use href="#lights"/><use href="#lights" transform="translate(1440) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,206 @@
+/* 배정 무대에서 이동한 카드는 모든 테마에서 같은 순서로 펼쳐집니다. */
+[data-theme=packet] .spread #packet-output{display:none}
+[data-theme=packet] .spread #drawn{display:grid}
+:is(.spread,.turning-out) #drawn .result .member{animation:none}
+.spread .actions .btn{min-height:44px}
+#start-naming:disabled{opacity:.6}
+.previewing .spread .actions #start-naming{order:2}
+.previewing #app .team-output .actions #redraw:not(:last-child){background:var(--surface,white);color:var(--ink)}
+
+/* 한 팀당 한 장의 등록표와 한 장의 발표 사진을 같은 위치에 놓습니다. */
+.naming{
+ --cols:3;--paper:var(--surface,#fff);--edge:var(--radius,1.1em);--trim:var(--rule,#c9d9e7);
+ --tick:#137452;--quiet:var(--sub,#435875);
+ width:min(86vw,149vh,1670px);gap:clamp(10px,2vh,30px);
+ padding:1vh 0 3vh;text-align:center
+}
+.naming.count2{--cols:2;width:min(68vw,113vh,1270px)}
+.naming.count4{--cols:4;width:min(94vw,167vh,1840px)}
+.naming header,.registration,#naming-remote,.naming .team-roll{
+ display:flex;align-items:center;justify-content:center
+}
+.naming header{gap:2.2vw}
+.naming .banner{font-size:clamp(40px,min(5vw,7.6vh),98px)}
+#naming-time{
+ font:bold clamp(32px,min(4.6vw,7vh),92px)/1 var(--app-font);font-variant-numeric:tabular-nums;
+ letter-spacing:-.035em;background:var(--paper);border:var(--border);box-shadow:var(--shadow);
+ padding:.13em .4em .18em;border-radius:.35em
+}
+#naming-time.almost{background:var(--cta,#b42137);color:#fff}
+.naming .instructions,#naming-error{
+ margin:0;color:var(--ink);font:660 clamp(16px,min(1.8vw,3.1vh),40px)/1.46 var(--app-font);
+ letter-spacing:-.03em;word-break:keep-all;text-wrap:balance
+}
+#naming-error{color:#ac1532;background:white;padding:.15em .75em;border-radius:.5em}
+.naming .ticket-grid,.naming .team-gallery{
+ display:grid;width:100%;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);
+ margin:1.1vh auto
+}
+.naming .ticket,.naming .profile{
+ display:flex;align-items:center;flex-direction:column;overflow:hidden;
+ border:var(--border);background:var(--paper);border-radius:var(--edge);box-shadow:var(--shadow)
+}
+.naming .ticket{padding:0 0 2.4vh;gap:1.3vh}
+.naming h2,.team-zoom h2{margin:0;font-weight:inherit}
+.naming .ticket h2{
+ padding:.28em 0 .22em;width:100%;font-size:clamp(26px,min(2.8vw,4.6vh),55px);
+ background:var(--color);color:#152142;border-bottom:var(--border)
+}
+.naming .team-roll{
+ font:650 clamp(17px,min(1.58vw,2.6vh),33px)/1.26 var(--app-font);
+ flex-wrap:wrap;gap:.28em .68em;letter-spacing:-.04em;margin:0 auto;padding:.21em .56em;
+ overflow-wrap:anywhere;text-wrap:balance
+}
+.naming .team-roll .captain{display:inline-flex;align-items:center;gap:.19em}
+.naming .captain:before{
+ content:'';display:block;width:1em;height:.9em;flex:none;background:#dd9116;
+ clip-path:polygon(0 16%,28% 43%,50% 0,72% 43%,100% 16%,89% 86%,12% 86%,12% 94%,89% 94%,89% 100%,10% 100%)
+}
+.naming .team-qr{
+ width:min(83%,31vh);aspect-ratio:1;display:grid;place-items:center;margin:auto;
+ background:white;cursor:zoom-in;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--trim)
+}
+.team-qr img,.team-zoom img{width:100%;height:100%;display:block;object-fit:contain}
+.team-qr img{image-rendering:pixelated}
+.naming .sample{color:#152142;cursor:default;font-size:17px}
+.naming .sample .mascot{width:77%;align-self:end}
+.registration{
+ gap:1.2em;font:650 clamp(14px,min(1.3vw,2.2vh),26px)/1.2 var(--app-font);
+ color:var(--quiet);margin-top:.26em
+}
+.registration span{display:flex;align-items:center;gap:.3em}
+.registration span:before{content:'';display:block;width:.88em;height:.88em;border:2px solid;border-radius:100%;opacity:.56}
+.registration .done{color:var(--tick)}
+.registration .done:before{
+ opacity:1;background:currentColor;border:0;border-radius:0;clip-path:polygon(0 50%,15% 34%,38% 60%,84% 8%,100% 23%,38% 91%)
+}
+.naming .actions .btn{min-height:44px}
+.naming .actions .yellow{font-size:1.18em;padding-inline:1.35em}
+.showcase{gap:3vh}
+.showcase .profile-image{
+ display:grid;place-items:center;width:100%;height:clamp(200px,34vh,610px);
+ background:color-mix(in srgb,var(--color) 13%,var(--paper));overflow:hidden
+}
+.profile-image button{display:block;width:100%;height:100%;min-height:0;cursor:zoom-in}
+.profile-image img{width:100%;height:100%;display:block;object-fit:contain}
+.profile-image .mascot{width:75%;height:85%}
+.showcase .profile-info{width:100%;padding:1.05em .2em;display:grid;gap:.5em}
+.profile-info>div{font-size:1.15em}
+.profile-info h2{font-size:clamp(25px,min(3.1vw,5.5vh),66px);line-height:1.1;letter-spacing:-.045em;overflow-wrap:anywhere;padding-inline:.25em}
+.profile-info h2.long{font-size:clamp(19px,2vw,40px)}
+.team-zoom{
+ background:var(--surface,white);color:var(--ink);border:var(--border);border-radius:1.1em;
+ width:min(90vw,76svh,960px);text-align:center;padding:clamp(14px,2vh,28px)
+}
+.team-zoom img{aspect-ratio:1;height:auto;max-height:67svh;border-radius:.5em;margin:1.4vh auto}
+.team-zoom button{margin:auto;min-height:44px}
+#naming-remote{
+ gap:.65em;padding:.55em .72em;background:var(--surface,white);justify-content:space-between;width:100%;
+ border:var(--border);border-radius:var(--radius,1em)
+}
+#naming-remote div{display:flex;align-items:center;flex-wrap:wrap;gap:.12em .75em}
+#naming-remote time{font:750 1.28em/1.2 var(--app-font);font-variant-numeric:tabular-nums}
+#naming-remote span{font-size:.88em}
+#naming-remote button{flex:none;white-space:nowrap;min-height:44px;font-size:.94em}
+
+.styled .naming .ticket h2{
+ background:color-mix(in srgb,var(--color) 9%,var(--surface));
+ color:var(--color);font-weight:760;border:0
+}
+.styled .naming .profile-info h2{font-weight:760}
+.styled .naming .profile-info>div{color:var(--color);font-weight:700}
+[data-theme=packet] .naming{--tick:#6de2b7}
+[data-theme=packet] .team-qr{border-radius:4px}
+.festive .naming .ticket,.festive .naming .profile{border:2px solid white;box-shadow:0 8px 25px #1d50471a}
+.festive .naming .banner{font-size:clamp(42px,min(5.4vw,8.1vh),110px)}
+.festive .naming .instructions{color:#173e39;text-shadow:0 1px 8px #fff}
+.festive #naming-time{box-shadow:0 4px 8px #34685b12}
+@media(min-width:801px){
+ .festive body:has(.naming){--doll:min(12vw,23vh)}
+ .festive .naming:not(.count2){width:min(77vw,147vh,1470px)}
+ .festive .naming.count4{width:min(83vw,161vh,1630px)}
+ .festive body:has(.naming.count4){--doll:8.7vw}
+ .naming.count4 .registration{gap:.7em;font-size:clamp(13px,1.14vw,23px)}
+ .naming.count4 .team-roll{font-size:clamp(15px,1.36vw,28px)}
+ .naming.count4 .profile-info h2.long{font-size:clamp(16px,1.7vw,30px)}
+ .naming.count2 .team-qr{width:min(74%,31vh)}
+}
+@media(max-height:740px) and (min-width:801px){
+ .naming{gap:1.35vh;padding-top:0}
+ .naming .ticket{gap:.87vh;padding-bottom:1.4vh}
+ .naming .team-qr{width:min(74%,29vh)}
+ .showcase .profile-info{padding-block:.6em}
+}
+@media(max-width:800px){
+ [data-theme=packet] .spread #drawn{display:flex}
+ .naming,.naming.count2,.naming.count4{width:min(94vw,590px);gap:15px}
+ .naming header{gap:12px}
+ .naming #naming-time{font-size:clamp(25px,6vw,36px)}
+ #app .naming .banner{font-size:clamp(25px,6.75vw,42px)}
+ .naming .banner img{display:none}
+ .naming .instructions{font-size:16px;max-width:95%}
+ .naming .ticket-grid,.naming .team-gallery{grid-template-columns:1fr;gap:14px;margin:0}
+ .naming .ticket{display:grid;grid-template-columns:1fr min(43vw,180px);padding:10px;gap:5px}
+ .naming .ticket h2{font-size:23px;padding:5px 0;border:0;border-radius:.4em}
+ .naming .team-qr{grid-column:2;grid-row:1/4;width:100%;max-width:180px}
+ .naming .team-roll{font-size:16px;gap:.35em .5em;padding:.18em;max-width:13em}
+ .naming .registration{gap:.4em;flex-wrap:wrap;font-size:13px}
+ .naming .registration span:before{width:.76em;height:.76em}
+ .showcase .profile{display:grid;grid-template-columns:40% 1fr}
+ .showcase .profile-image{height:clamp(138px,37vw,210px)}
+ .showcase .profile-info{padding:10px 4px;min-width:0;font-size:15px;gap:.4em}
+ .showcase .profile-info h2{font-size:23px}
+ .showcase .profile-info h2.long{font-size:18px}
+ .naming .actions .btn{font-size:15px;padding:.64em}
+ .naming .actions .yellow{font-size:17px}
+ .naming .actions{width:100%;justify-content:center}
+ .naming .sample{font-size:14px}
+ .previewing .spread .actions .btn{font-size:14px}
+ #naming-remote button{font-size:15px}
+}
+#clear-naming{font-size:.82em;margin:.8em auto 0;min-height:44px}
+@media(max-width:800px){
+ .naming .ticket{grid-template-columns:minmax(0,1fr) min(38vw,155px)}
+ .naming .ticket-grid{gap:10px}
+}
+
+#app .team-output.turning-out{
+ position:fixed;min-height:0;margin:0;pointer-events:none;z-index:1
+}
+@media(prefers-reduced-motion:no-preference){
+ .festive body:has(.naming) #scenery::before,.festive body:has(.naming) #scenery::after{
+  transition:width .85s cubic-bezier(.33,0,.2,1)
+ }
+ [data-theme=packet] body:has(.naming) #scenery{transition:opacity .55s}
+}
+
+#naming-remote #manage-members{margin-left:auto}
+.member-manager{font:600 17px/1.4 var(--app-font);padding:22px;max-height:88svh}
+.member-manager .line button{width:44px;height:44px}
+.member-manager h2{font-weight:750;font-size:24px}
+.member-manager p{font-size:15px;color:var(--sub,#415778);margin:.45em 0 1.1em;word-break:keep-all}
+.manager-list section+section{margin-top:18px}
+.manager-list h3{background:var(--tint);color:#152142;padding:.42em .7em;border-radius:8px;margin:0}
+.styled .manager-list h3{color:var(--color);background:color-mix(in srgb,var(--color) 12%,var(--surface))}
+.manager-list section>div{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 .6em;gap:.4em;border-bottom:1px solid var(--rule,#dbe1e9)}
+.manager-list bdi{overflow-wrap:anywhere}
+.manager-list button,.manager-list span{white-space:nowrap;font-size:15px;color:var(--sub,#475c7c)}
+.manager-list button{min-height:44px;color:var(--accent,#ad142b);font-weight:720;text-decoration:underline;text-underline-offset:4px}
+.member-manager [role=status]{color:var(--accent,#ad142b)}
+@media(max-width:540px){
+ .member-manager{padding:16px}
+ #naming-remote{gap:7px;padding:9px}
+ #naming-remote time{font-size:21px}
+ #naming-remote span{font-size:13px;white-space:nowrap}
+ #naming-remote button{font-size:14px;padding-inline:.63em}
+}
+
+@media(min-width:801px){
+ .naming{gap:1.5vh}
+ .naming .ticket{gap:1vh;padding-bottom:1.65vh}
+ .naming .team-roll{max-width:100%}
+ .naming.long-roll .team-roll{font-size:clamp(14px,min(1.12vw,1.95vh),24px);gap:.18em .5em;padding:.15em .34em}
+ .naming.long-roll .profile-info{padding-block:.62em}
+ .naming.long-roll .team-qr{width:min(80%,27vh)}
+ .naming.long-roll .profile-image{height:31vh}
+}

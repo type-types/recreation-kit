@@ -1,0 +1,256 @@
+/* 한 사람을 가운데에 크게, 대기 명단과 팀별 결과는 양옆에 유지합니다. */
+.draw-stage{
+ --paper:var(--surface,#fff);--line:var(--rule,#d5e0f0);--dim:var(--sub,#415778);
+ --edge:var(--radius,1em);--d-weight:400;--d-strong:400;
+ --suit:#315eda;--rim:#fff;--face:#fff;--mark:var(--ink);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:min(88vw,150vh,1650px);margin:auto;min-height:calc(100svh - var(--bar));
+ gap:clamp(14px,3.4vh,44px);padding:1vh 0 4vh;
+ font-size:clamp(16px,min(1.53vw,2.7vh),30px)
+}
+.styled .draw-stage{--d-weight:640;--d-strong:770;--face:var(--surface)}
+.styled .draw-stage :is(.draw-box,.draw-placed){--mark:var(--color)}
+.draw-stage:focus{outline:0}
+.draw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.draw-stage .banner{font-size:clamp(44px,min(6vw,8.6vh),110px)}
+.draw-table{
+ display:grid;grid-template-columns:23fr 43fr 34fr;gap:2%;width:100%;
+ height:clamp(415px,59svh,815px)
+}
+.draw-queue,.draw-box{
+ border:var(--border);border-radius:var(--edge);box-shadow:var(--shadow);background:var(--paper);
+ display:flex;flex-direction:column;min-width:0;min-height:0
+}
+.draw-stage h2{
+ display:flex;align-items:center;gap:.38em;font-weight:var(--d-strong);
+ font-size:1.25em;line-height:1.05;margin:0;padding:.44em .77em
+}
+.draw-queue h2{border-bottom:1px solid var(--line);padding-block:.62em}
+.draw-queue h2 span,.draw-box h2 small{
+ margin-left:auto;font-size:.72em;font-weight:var(--d-weight);white-space:nowrap;font-variant-numeric:tabular-nums
+}
+.draw-queue h2 span,.draw-queue p{color:var(--dim)}
+.draw-queue p{text-align:center;margin:auto}
+.draw-queue ol{
+ margin:0;padding:.35em .54em;list-style:none;
+ flex:1;display:flex;flex-direction:column;min-height:0
+}
+.draw-queue li{
+ display:grid;grid-template-columns:1.82em minmax(0,1fr) 1.7em;align-items:center;
+ container-type:inline-size;flex:1;max-height:3.1em;min-height:0;
+ padding:0 .35em;white-space:nowrap;border-radius:.38em;line-height:1.15
+}
+.draw-queue li::before{
+ content:attr(data-position);font:550 .7em/1 var(--app-font);
+ color:var(--dim);font-variant-numeric:tabular-nums
+}
+.draw-queue li span{
+ font-size:min(1.17em,(100cqw - 3.55em) / var(--letters));text-align:center;font-weight:var(--d-weight)
+}
+.draw-queue li small{color:var(--mark);font-size:.78em;font-weight:var(--d-strong);text-align:right}
+.draw-queue .draw-picking{background:var(--yellow);color:var(--cta-ink,var(--ink));font-weight:var(--d-strong)}
+.draw-stage .draw-picking::before{color:inherit}
+.draw-queue .draw-placed{color:var(--dim);background:color-mix(in srgb,var(--color) 9%,var(--paper))}
+.draw-queue .draw-placed+.draw-placed{border-top:1px solid var(--paper)}
+.draw-boxes{display:grid;grid-auto-rows:1fr;gap:clamp(8px,1.65vh,24px);min-height:0;min-width:0}
+.draw-box h2{
+ position:relative;background:var(--color);border-radius:calc(var(--edge) * .68) calc(var(--edge) * .68) 0 0;
+ color:var(--mark);border-bottom:var(--border);padding-block:.27em;line-height:1.16;font-size:1.31em
+}
+.draw-box h2 small{color:var(--ink);background:var(--paper);border-radius:2em;font-size:.61em;padding:.2em .6em}
+.draw-box .mascot{width:1.72em;height:1.4em;margin-top:-.26em;align-self:end;margin-bottom:-.27em}
+.draw-members{
+ display:grid;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));
+ padding:.2em .65em;flex:1;min-height:0;gap:.18em .42em
+}
+.draw-members:empty::before{grid-column:span 2;content:'배정 대기';color:var(--dim);font-size:.89em;text-align:center}
+.draw-member{
+ container-type:inline-size;position:relative;display:flex;align-items:center;gap:.16em;line-height:1.12;
+ padding:.05em 0 .05em .4em;white-space:nowrap
+}
+.draw-member b{font-weight:var(--d-weight);font-size:min(1.24em,99cqw / var(--letters))}
+.draw-member:has(.ico) b{font-weight:var(--d-strong);font-size:min(1.24em,(99cqw - 1.15em) / var(--letters))}
+.draw-member .ico{color:var(--mark);fill:var(--yellow);width:.96em;height:.96em}
+.styled .draw-member .ico{fill:none}
+.draw-hit{outline:3px solid var(--color);outline-offset:3px}
+.draw-hit .draw-member:last-child{z-index:2}
+.draw-spot{container-type:inline-size;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0}
+.draw-deck{width:min(60%,31.5svh,425px);position:relative;aspect-ratio:4/5;perspective:1000px;container-type:inline-size}
+.draw-card{
+ position:absolute;inset:0;border:var(--border);border-radius:8%/6.4%;
+ box-shadow:var(--shadow),0 .45em 1.1em #11223f30;background:var(--suit);
+ transform-origin:center 86%
+}
+.draw-under:first-child{transform:rotate(-16deg);background:#f85c70}
+.draw-under:nth-child(2){transform:rotate(16deg);background:#ffc931}
+.draw-card:before{content:'';position:absolute;inset:3.6% 4.5%;border:2px solid var(--rim);border-radius:6%/4.8%;opacity:.63}
+.draw-burst{position:absolute;width:179%;fill:var(--color);pointer-events:none;opacity:0}
+.draw-burst path:nth-child(3n){fill:#ffcf3c}
+.draw-cover,.draw-face{
+ position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:var(--rim);text-align:center
+}
+.draw-art{width:100%;height:100%;position:absolute;inset:0;color:#fcda57}
+.draw-wires,.draw-flakes{display:none}
+.draw-cover img{position:absolute;top:11%;width:26%}
+.draw-cover strong{
+ position:relative;width:58%;aspect-ratio:1;display:grid;place-items:center;font:400 51cqw/1 var(--app-font);
+ padding-top:5%;border-radius:50%;color:var(--suit);background:var(--rim)
+}
+.draw-cover .ico{position:absolute;bottom:10%;height:10cqw;width:10cqw;stroke-width:1.8}
+.draw-face{display:none;background:var(--face);border-radius:7%/5.6%;color:var(--ink)}
+.draw-stage[data-phase=play] .draw-front{background:var(--face)}
+.draw-stage[data-phase=play] .draw-face{display:flex}
+.draw-stage[data-phase=play] .draw-cover{display:none}
+.draw-face small{
+ position:absolute;top:11%;font:650 8.2cqw/1 var(--app-font);
+ font-variant-numeric:tabular-nums;color:var(--dim)
+}
+.draw-face strong{
+ white-space:nowrap;font-weight:var(--d-strong);font-size:min(28cqw,88cqw / var(--letters));
+ letter-spacing:-.045em;line-height:1.3
+}
+.draw-face span{
+ display:flex;align-items:center;justify-content:center;gap:4cqw;height:29%;width:100%;
+ position:absolute;bottom:0;left:0;border-radius:0 0 8% 8%/0 0 22% 22%;
+ font-weight:var(--d-strong);font-size:20cqw
+}
+.draw-asking i{background:var(--dim);width:4cqw;height:4cqw;border-radius:100%}
+.draw-answer span{background:var(--color);color:var(--night,var(--ink))}
+.draw-counter{
+ background:var(--paper);border-radius:2em;padding:.23em .76em;white-space:nowrap;
+ position:absolute;top:calc(50% + min(37.5cqw,19.7svh,265px) + 1.6em);
+ color:var(--ink);font-size:1.05em;font-weight:var(--d-weight);font-variant-numeric:tabular-nums
+}
+.draw-controls{display:flex;justify-content:center;align-items:center;gap:.75em;min-height:3.25em}
+.draw-controls .btn{min-height:2.34em;font-size:1.09em;padding:.55em 1em}
+.draw-controls .btn:is(:disabled,[aria-disabled=true]){cursor:default;opacity:.58}
+.draw-controls #assign{font-size:1.28em;min-width:7.25em;font-weight:var(--d-strong)}
+.styled .draw-box h2{border-bottom:0;padding-block:.41em;background:color-mix(in srgb,var(--color) 9%,var(--paper))}
+.styled .draw-box .mascot{display:none}
+.styled .draw-box h2 small{color:var(--dim);background:none;padding:0}
+.styled .draw-stage .draw-card{box-shadow:0 .5em 1em #10224328}
+[data-theme=packet] .draw-stage{--suit:#20232a;--rim:#f5f6fc}
+[data-theme=packet] .draw-art{color:var(--accent)}
+[data-theme=packet] .draw-wires{display:block}
+[data-theme=packet] .draw-stars{display:none}
+[data-theme=packet] .draw-cover strong{font-family:var(--app-font);font-weight:680;font-size:42cqw;padding:0}
+[data-theme=packet] .draw-under:first-child{background:#892738}
+[data-theme=packet] .draw-under:nth-child(2){background:#273c60}
+[data-theme=packet] .draw-stage .draw-card{border-color:#626975;box-shadow:0 .72em 1.05em #0006}
+[data-theme=packet] .draw-queue .draw-picking{background:var(--cta)}
+.festive .draw-stage{--suit:#bc1c35;--rim:#fffaf0}
+.festive .draw-stage :is(.draw-box,.draw-queue){box-shadow:0 5px 16px #1a54541a;border:2px solid white}
+.festive .draw-flakes{display:block}
+.festive .draw-art{color:#ffdf88}
+.festive .draw-under:first-child{background:#127352}
+.festive .draw-under:nth-child(2){background:#d3a540}
+.festive .draw-card{border:3px solid #fffefa}
+.festive .draw-answer span{color:white}
+[data-theme=packet] .draw-counter{background:none;color:var(--sub)}
+@media(min-width:801px){
+ .festive body:has(.draw-stage){--doll:min(11vw,22vh)}
+ .festive .draw-stage{width:min(78vw,139vh,1530px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .draw-stage[data-phase=mix] .draw-under:first-child{animation:draw-left .78s}
+ .draw-stage[data-phase=mix] .draw-under:nth-child(2){animation:draw-right .78s}
+ .draw-stage[data-phase=mix] .draw-front{animation:draw-mix .78s}
+ .draw-front:has(.draw-asking){animation:draw-flip .5s cubic-bezier(.15,.75,.3,1.2)}
+ .draw-asking i{animation:draw-dot .54s ease-in-out infinite alternate}
+ .draw-asking i:nth-child(2){animation-delay:.12s}
+ .draw-asking i:nth-child(3){animation-delay:.24s}
+ .draw-answer{animation:draw-boom .51s ease-out}
+ .draw-answer .draw-burst{animation:draw-spray .63s ease-out}
+ .draw-answer span{animation:draw-open .34s ease-out}
+ .draw-hit{animation:draw-land .56s ease-out}
+}
+@keyframes draw-spray{0%{transform:scale(.58);opacity:0}20%{opacity:1}to{transform:scale(1.28) rotate(6deg);opacity:0}}
+@keyframes draw-left{30%{transform:translate(-36%,-16%) rotate(-28deg)}65%{transform:translate(5%,6%) rotate(8deg)}}
+@keyframes draw-right{30%{transform:translate(36%,4%) rotate(28deg)}65%{transform:translate(-7%,6%) rotate(-8deg)}}
+@keyframes draw-mix{26%{transform:rotate(12deg) translateY(-8%)}65%{transform:rotate(-15deg) translateY(-16%)}}
+@keyframes draw-dot{to{transform:translateY(-8cqw);opacity:.16}}
+@keyframes draw-flip{from{opacity:.25;transform:perspective(820px) rotateY(-92deg) scale(.8)}to{transform:none}}
+@keyframes draw-boom{27%{transform:scale(1.19) rotate(-3deg)}72%{transform:scale(.96)}}
+@keyframes draw-open{0%{transform:scaleY(.08);transform-origin:bottom;opacity:.3}}
+@keyframes draw-land{20%{transform:scale(1.05)}70%{transform:scale(.98)}}
+@media(min-width:801px){
+ .draw-boxes[data-teams="4"]{font-size:.88em;gap:1.2vh}
+ .draw-boxes[data-teams="4"] .draw-box h2{font-size:1.14em;padding-block:.28em}
+ .draw-boxes[data-teams="4"] .draw-members{gap:.07em .32em}
+}
+@media(min-width:801px) and (max-width:1070px){
+ .draw-stage,.festive .draw-stage{width:89vw}
+ .festive body:has(.draw-stage){--doll:6vw}
+ .draw-table{grid-template-columns:25fr 39fr 36fr}
+ .draw-stage .draw-queue h2{font-size:1.05em;padding-inline:.55em;white-space:nowrap}
+ .draw-queue ol{padding:.35em}
+ .draw-queue li{padding:0 .16em}
+}
+@media(min-width:801px) and (max-height:685px){
+ .draw-stage{gap:2vh;padding:0 0 2vh;font-size:15px}
+ .draw-table{height:max(354px,61svh)}
+ .draw-stage .banner{font-size:6.6vh}
+ .draw-stage .draw-controls{min-height:48px}
+ .draw-stage .draw-box h2{padding-block:.3em}
+ .draw-stage .draw-boxes[data-teams="4"] .draw-box h2{padding-block:.2em}
+ .draw-members{gap:.02em .3em}
+ .draw-stage .draw-controls .btn{min-height:44px;padding-block:.36em}
+}
+@media(max-width:800px){
+ .draw-stage{
+  width:min(94vw,590px);padding:1vh 0 2vh;gap:clamp(9px,1.8svh,18px);
+  min-height:0;font-size:clamp(13px,3.8vw,18px);--edge:13px
+ }
+ .draw-stage .banner{font-size:clamp(32px,9vw,48px)}
+ .draw-table{height:auto;grid-template-columns:40fr 60fr;gap:12px 6px}
+ .draw-spot,.draw-queue{height:clamp(245px,32svh,360px)}
+ .draw-spot{padding-bottom:2.7em}
+ .draw-burst{width:150%}
+ .draw-deck{width:min(56%,20svh)}
+ .draw-counter{top:auto;bottom:.4em;font-size:.94em}
+ .draw-stage .draw-queue h2{font-size:1.1em;padding:.42em .62em;white-space:nowrap}
+ .draw-queue ol{padding:.24em .25em}
+ .draw-queue ol:has(li:nth-child(11)){font-size:min(1em,clamp(13px,1.93svh,18px))}
+ .draw-queue li{padding:0 .1em;max-height:2.5em;grid-template-columns:1.3em minmax(0,1fr) 1.5em}
+ .draw-queue li span{font-size:min(1.01em,(100cqw - 2.8em) / var(--letters))}
+ .draw-queue li small{font-size:.72em}
+ .draw-boxes{grid-column:1/-1;gap:8px}
+ .draw-boxes .draw-box{display:grid;grid-template-columns:4.4em 1fr;min-height:3.8em;box-shadow:0 2px 0 var(--ink)}
+ .draw-stage .draw-box h2{
+  border:0;border-radius:11px 0 0 11px;flex-direction:column;justify-content:center;
+  padding:.25em 0;gap:.12em;font-size:1.16em
+ }
+ .draw-box .mascot{display:none}
+ .draw-stage .draw-box h2 small{margin:0;background:transparent;padding:0;font-size:.7em}
+ .draw-members{padding:.38em .44em;gap:.24em .44em}
+ .draw-member{padding:0}
+ .draw-member b{font-size:min(1.07em,99cqw / var(--letters))}
+ .draw-member:has(.ico) b{font-size:min(1.07em,(99cqw - 1.15em) / var(--letters))}
+ .draw-controls{gap:.47em;min-height:45px}
+ .draw-stage .draw-controls .btn{
+   min-height:44px;white-space:nowrap;padding:.5em .68em;border-radius:12px;font-size:1.02em
+ }
+ .draw-controls #assign{min-width:0}
+ .draw-hit{outline-offset:1px}
+}
+@media(max-width:372px){
+ .draw-stage .draw-controls .btn{padding:.46em .56em}
+ .draw-stage .draw-queue h2{padding:.46em .42em}
+ .draw-queue li::before{font-size:.68em}
+ .draw-stage .draw-boxes .draw-box{grid-template-columns:3.5em 1fr}
+}
+
+/* 명단이 길면 카드 크기를 유지하면서 행 간격을 조정합니다. */
+@media(min-width:801px){
+ .draw-stage.many .draw-queue ol{font-size:clamp(12px,1.84svh,26px)}
+ .draw-stage.many .draw-boxes{gap:1.15vh}
+ .draw-stage.many .draw-box h2{padding-block:.25em;font-size:1.12em}
+ .draw-stage.many .draw-members{gap:.07em .34em;font-size:min(1em,2.45svh)}
+ .draw-stage.many .draw-boxes[data-teams="3"] .draw-members{font-size:min(1em,2.03svh)}
+ .draw-stage.many .draw-boxes[data-teams="4"] .draw-members{font-size:min(1em,1.85svh);padding-block:0}
+}
+@media(max-width:800px){
+ .draw-stage.many .draw-queue,.draw-stage.many .draw-spot{height:max(360px,25em)}
+ .draw-stage.many .draw-queue ol{font-size:.91em}
+}
